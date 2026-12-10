@@ -82,9 +82,11 @@ footer{margin-top:40px;padding:20px 0 34px;color:var(--mute);font-size:14px;bord
 
 <script>
 {
-/* Yeni konu eklemek için bu listeye bir satır ekle (en yeni en üstte görünür). */
+/* Yeni konu eklemek için bu listeye bir satır ekle. Sıra eklenme sırası değil, KİTAP SIRASIDIR:
+   kitap (1-4) ve sayfa numarasına göre dizilir; kitapta önce gelen konu önde ve küçük numaralı görünür. */
 const KONULAR = [
   {
+    kitap: 3, sayfa: 5,
     yol: 'konular/kelime-cesitleri/',
     baslik: 'Kelimenin çeşitleri ve alametleri',
     ar: 'الْكَلِمَةُ: فِعْلٌ، اسْمٌ، حَرْفٌ',
@@ -93,6 +95,7 @@ const KONULAR = [
     video: 'video yakında', etkinlik: '6 etkinlik'
   },
   {
+    kitap: 4, sayfa: 8,
     yol: 'konular/mazi-muttasil-zamirler/',
     baslik: 'Mâzi fiile bitişen zamirler',
     ar: 'الضَّمِيرُ المُتَّصِلُ: الفَاعِلُ وَالمَفْعُولُ بِهِ',
@@ -100,12 +103,12 @@ const KONULAR = [
     kapak: 'konular/mazi-muttasil-zamirler/ders_kapak.png',
     video: '1 dk video', etkinlik: '6 etkinlik'
   }
-];
+].sort((a, b) => a.kitap - b.kitap || a.sayfa - b.sayfa);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const list = document.getElementById('list');
 list.innerHTML = KONULAR.map((k, i) => `
   <a class="card" href="${esc(k.yol)}" style="animation-delay:${i * .08}s">
-    <span class="no">${KONULAR.length - i}</span>
+    <span class="no">${i + 1}</span>
     <img src="${esc(k.kapak)}" alt="" loading="lazy">
     <h3>${esc(k.baslik)}</h3>
     <p class="ar">${esc(k.ar)}</p>
