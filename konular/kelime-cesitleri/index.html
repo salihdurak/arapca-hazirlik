@@ -163,7 +163,10 @@ footer{position:relative;z-index:1;padding:20px 0 34px;color:var(--mute);font-si
 .ozs{display:flex;align-items:center;gap:6px;justify-content:flex-end}
 .ozs .ar{font-size:20px;line-height:1.7}
 .rule{border:2px dashed var(--no);border-radius:var(--sk2);padding:4px 10px;background:var(--nobg);font-size:15px}
-.rule .ar{font-size:20px}
+.rule .ar{font-size:20px}.rule p{margin:0}
+.rex{display:flex;flex-wrap:nowrap;justify-content:center;gap:14px;direction:rtl;margin-top:2px}
+.rex span{white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.rex .ar{font-size:22px}.rex .ok{color:var(--ok)}.rex .no{color:var(--no)}
 /* nasıl yapılır */
 .howto{position:relative;background:var(--ybg);border:2px solid var(--line);border-radius:var(--sk2);box-shadow:4px 5px 0 rgba(35,50,74,.1);padding:10px 20px 12px;margin:0 0 18px;transform:rotate(-.4deg)}
 .howto summary{cursor:pointer;list-style:none;font:700 28px/1.2 Caveat,cursive;display:flex;align-items:center;gap:10px}
@@ -330,10 +333,11 @@ R.ozet = () => {
       <span class="lbl">Kitaptan örnekler</span>${ex(O.f.ex)}</section>
     <section class="ozp t-i" style="border-color:var(--is)"><h3>İsim ${AR('اسْمٌ')}</h3>${ws(O.i.w)}
       <span class="lbl">1. İnsan, hayvan, bitki, eşya ya da yer bildirir</span>${ws(O.i.ex)}
-      <span class="lbl">2. Sonu ${AR('ة')} ile biter</span>${ws(O.i.ta, 'al')}
-      <span class="lbl">3. Başında ${AR('الـ')} vardır</span>${ws(O.i.al, 'al')}
-      <span class="lbl">4. Sonunda tenvin vardır</span>${ws(O.i.tn, 'al')}
-      <p class="rule">${AR('الـ')} ile tenvin bir arada olmaz: ${AR('الطَّالِبُ')} ✓ ${AR('طَالِبٌ')} ✓ ${AR('الطَّالِبٌ')} ✗</p></section>
+      <span class="lbl">2. Sonu ${AR('ة')} ile bitebilir</span>${ws(O.i.ta, 'al')}
+      <span class="lbl">3. Başında ${AR('الـ')} olabilir</span>${ws(O.i.al, 'al')}
+      <span class="lbl">4. Sonunda tenvin olabilir</span>${ws(O.i.tn, 'al')}
+      <div class="rule"><p>${AR('الـ')} ile tenvin bir arada olmaz:</p>
+        <div class="rex"><span>${AR('الطَّالِبُ')} <b class="ok">✓</b></span><span>${AR('طَالِبٌ')} <b class="ok">✓</b></span><span>${AR('الطَّالِبٌ')} <b class="no">✗</b></span></div></div></section>
     <section class="ozp t-h" style="border-color:var(--ha)"><h3>Harf ${AR('حَرْفٌ')}</h3>
       <span class="lbl">Tek başına anlamı yoktur</span>${ws(O.h.w)}
       <span class="lbl">Kitaptan örnek</span>${ex(O.h.ex)}</section>
@@ -482,13 +486,14 @@ function bosluk(b) {
 const tag = (arr, t) => arr.map(q => ({...q, _t: t}));
 const START = {
   ozet: () => { A = {name: 'ozet'}; R.ozet(); },
-  kutu: () => { A = {name: 'kutu', list: pick(V.kutu, 12), i: 0, ok: 0}; render(); },
-  cumle: () => { A = {name: 'cumle', list: pick(V.cumle, 6), i: 0, ok: 0}; render(); },
+  /* önce alameti açıkça görünen kelimeler, düşündüren (alameti görünmeyen) kelimeler en sonda */
+  kutu: () => { A = {name: 'kutu', list: [...pick(V.kutu.filter(q => q.b), 9), ...pick(V.kutu.filter(q => !q.b), 3)], i: 0, ok: 0}; render(); },
+  cumle: () => { A = {name: 'cumle', list: pick(V.cumle, 6).sort((a, b) => a.z - b.z), i: 0, ok: 0}; render(); },
   alamet: () => { A = {name: 'alamet', list: shuffle([...pick(V.alametF, 6), ...pick(V.alametI, 6)]), i: 0, ok: 0}; render(); },
   tenvin: () => { A = {name: 'tenvin', list: shuffle([...pick(V.tenvin, 10), ...pick(V.kural, 2)]), i: 0, ok: 0}; render(); },
   bosluk: () => { A = {name: 'bosluk', list: pick(V.bosluk, 10), i: 0, ok: 0}; render(); },
   karisik: () => {
-    const l = [...tag(pick(V.kutu, 3), 'kutu'), ...tag(pick(V.cumle, 1), 'cumle'), ...tag(pick(V.alametF, 1), 'alamet'), ...tag(pick(V.alametI, 1), 'alamet'),
+    const l = [...tag(pick(V.kutu.filter(q => q.b), 3), 'kutu'), ...tag(pick(V.cumle.filter(q => q.z <= 1), 1), 'cumle'), ...tag(pick(V.alametF, 1), 'alamet'), ...tag(pick(V.alametI, 1), 'alamet'),
                ...tag(pick(V.tenvin, 2), 'tenvin'), ...tag(pick(V.bosluk, 2), 'bosluk')];
     A = {name: 'karisik', list: shuffle(l), i: 0, ok: 0}; render();
   }
