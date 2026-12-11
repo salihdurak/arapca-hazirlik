@@ -50,13 +50,14 @@ h2,h3{font-family:Caveat,cursive;font-weight:700}
 .tw{overflow-x:auto;width:100%}
 .zt{border-collapse:separate;border-spacing:5px 4px;margin:0 auto}
 .zt th{font-weight:700;padding:4px 8px;background:var(--panel);border:2px solid var(--line);border-radius:var(--sk);vertical-align:bottom}
-.zt th .ar{display:block;font-size:15px;line-height:1.5}
-.zt th small{display:block;font:700 20px/1 Caveat,cursive}
+.zt th .ar{display:block;font-size:15px;line-height:1.5;white-space:nowrap}
+.zt th small{display:block;font:700 20px/1 Caveat,cursive;white-space:nowrap}
 .zt th:nth-child(2) small{color:var(--f)}.zt th:nth-child(3) small{color:var(--m)}
 .zt td{text-align:center;padding:0 10px;border-radius:var(--sk2);background:var(--panel);border:2px solid var(--soft);transition:background .35s,border-color .35s,transform .35s var(--bounce)}
 .zt td .ar{font-size:22px;line-height:1.55}
-.zt td small{font-size:11px;color:var(--mute)}
+.zt td small{display:block;font-size:11px;line-height:1.2;color:var(--mute)}
 .zt .hid{visibility:hidden}
+@media(max-width:380px){.zt{border-spacing:3px 4px}.zt td{padding:0 6px}.zt th{padding:4px 5px}}
 .zt td.c1.lit{background:var(--ybg);border-color:var(--ink);transform:scale(1.06)}
 .zt td.c2.lit{background:var(--fbg);border-color:var(--f);transform:scale(1.1)}
 .zt td.c3.lit{background:var(--mbg);border-color:var(--m);transform:scale(1.1)}
@@ -101,7 +102,7 @@ h2,h3{font-family:Caveat,cursive;font-weight:700}
 .acts{padding:34px 0 40px}
 .acts h2{font-size:46px;margin:0;line-height:1}
 .acts>p{margin:4px 0 18px;color:var(--mute)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:18px}
 .card{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;padding:16px 18px;border-radius:var(--sk);background:var(--panel);border:3px solid var(--line);box-shadow:4px 5px 0 rgba(35,50,74,.1);transition:transform .35s var(--bounce),box-shadow .2s}
 .card:nth-child(odd){transform:rotate(-.6deg)}.card:nth-child(even){transform:rotate(.5deg)}
 .card:hover,.card:focus-visible{transform:translateY(-4px) rotate(0) scale(1.02);box-shadow:6px 9px 0 rgba(35,50,74,.14)}
@@ -190,6 +191,7 @@ footer{position:relative;z-index:1;padding:20px 0 34px;color:var(--mute);font-si
 @media(max-width:600px){.avh h2{font-size:34px}.pg{font-size:24px}.zt td .ar{font-size:19px}.zt td{padding:0 6px}.zt th .ar{font-size:13px}.opts{grid-template-columns:minmax(0,1fr)}.pc .ar{font-size:26px}.pc.pr .rw{font-size:33px}.card:nth-child(n){transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 </style>
+<link rel="stylesheet" href="../../ortak.css">
 </head>
 <body>
 <header class="top"><div class="wrap hrow">
@@ -270,7 +272,7 @@ function beep(ok) {
 }
 
 /* ---------- ortak parçalar */
-const COLS = [['الضَّمِيرُ المُنْفَصِلُ', 'munfasıl'], ['الضَّمِيرُ المُتَّصِلُ الفَاعِلُ', 'fâil'], ['الضَّمِيرُ المُتَّصِلُ المَفْعُولُ بِهِ', "mef'ûlün bih"]];
+const COLS = [['الضَّمِيرُ<br>المُنْفَصِلُ', 'munfasıl'], ['الضَّمِيرُ المُتَّصِلُ<br>الفَاعِلُ', 'fâil'], ['الضَّمِيرُ المُتَّصِلُ<br>المَفْعُولُ بِهِ', "mef'ûlün bih"]];
 function tableHTML(o = {}) {
   const cols = o.cols ?? 3, hl = o.hl || [], on = (k, c) => hl.some(h => h[0] === k && h[1] === c);
   const head = COLS.map((h, i) => `<th class="${o.hc === i + 1 ? 'hc' : ''} ${i + 1 > cols ? 'hid' : ''}"><span class="ar">${h[0]}</span><small>${h[1]}</small></th>`).join('');

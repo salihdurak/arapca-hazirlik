@@ -45,7 +45,7 @@ h2,h3{font-family:Caveat,cursive;font-weight:700}
 .acts{padding:34px 0 40px}
 .acts h2{font-size:46px;margin:0;line-height:1}
 .acts>p{margin:4px 0 18px;color:var(--mute)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:18px}
 .card{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;padding:16px 18px;border-radius:var(--sk);background:var(--panel);border:3px solid var(--line);box-shadow:4px 5px 0 rgba(35,50,74,.1);transition:transform .35s var(--bounce),box-shadow .2s}
 .card:nth-child(odd){transform:rotate(-.6deg)}.card:nth-child(even){transform:rotate(.5deg)}
 .card:hover,.card:focus-visible{transform:translateY(-4px) rotate(0) scale(1.02);box-shadow:6px 9px 0 rgba(35,50,74,.14)}
@@ -168,6 +168,7 @@ footer{position:relative;z-index:1;padding:20px 0 34px;color:var(--mute);font-si
 @media(max-width:600px){.avh h2{font-size:34px}.pg{font-size:24px}.opts{grid-template-columns:minmax(0,1fr)}.opts.n2,.opts.n6{grid-template-columns:repeat(2,minmax(0,1fr))}.wc .ar{font-size:25px}.card:nth-child(n){transform:none}.tbl{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 78px}.cell .ar.w{font-size:26px}.cell .ar.e{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 </style>
+<link rel="stylesheet" href="../../ortak.css">
 </head>
 <body>
 <header class="top"><div class="wrap hrow">
@@ -321,7 +322,7 @@ R.ozet = () => {
   const cell = (k, d) => `<button class="cell ${d}" data-say="${esc(O.ornek[k])}"><span class="ar w">${esc(K[k].ar)}</span><span class="ar e">${esc(O.ornekAr[k])}</span><small>${esc(K[k].tr)}</small></button>`;
   const ex = arr => arr.map(e => `<div class="ozs">${AR(esc(e.ar))}${spk(e.au, 1)}</div>`).join('');
   shell(`<p class="ins">İsm-i işaretler yakındakini ya da uzaktakini gösterir. Kelimelere dokunup dinle.</p>
-  <div class="tbl"><div class="h y">Yakın ${AR('قَرِيبٌ')}</div><div class="h u">Uzak ${AR('بَعِيدٌ')}</div><div class="h t"></div>
+  <div class="tbl"><div class="h y">Yakın <span class="ar alt">قَرِيبٌ</span></div><div class="h u">Uzak <span class="ar alt">بَعِيدٌ</span></div><div class="h t"></div>
     ${SIRA.map(([, lab, y, u]) => cell(y, 'y') + cell(u, 'u') + `<div class="lab">${lab}</div>`).join('')}</div>
   <div class="ozrow">
     <section class="ozp"><h3>Uyum</h3><p>İsm-i işaret, gösterdiği isme ${B('müzekkerlik-müenneslik')} ve ${B('aded')} bakımından uyar. Cem’de müzekker ve müennes için aynı kelime kullanılır.</p>

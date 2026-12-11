@@ -1,0 +1,42 @@
+/* Ortak görünüm kuralları — bütün konu sayfaları ve ana sayfa bu dosyayı yükler.
+   Sayfanın kendi <style> bloğundan SONRA yüklenir; telefonda tutarlı görünüm içindir. */
+
+/* 1. Yazı içindeki Arapça kelime ya da cümle tek parça kalsın.
+      Satır sonunda ortadan bölünüp Türkçe ile karışmasın; sığmazsa kendi içinde kırılır. */
+p .ar, li .ar, .d .ar, .lbl .ar, .fb .ar, .ins .ar, .rule .ar, .howto .ar { display: inline-block; max-width: 100%; }
+
+/* 2. Türkçe başlık + Arapça karşılığı: her ekran genişliğinde alt alta.
+      Kullanım: <h3>Fiil <span class="ar alt">فِعْلٌ</span></h3> */
+.ar.alt { display: block; margin-top: 2px; }
+:is(h1, h2, h3, h4):has(> .ar.alt) { display: block; }
+:is(h1, h2, h3, h4) > .ar.alt { text-align: left; }
+
+/* 3. Izgara kutuları dar ekranda taşmasın */
+img, video { max-width: 100%; height: auto; }
+.opts > *, .tbl > * { min-width: 0; }
+
+/* 4. Geniş tablolar sayfayı değil kendi kutusunu kaydırsın */
+.kaydir { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+
+/* 5. Seçenek kutuları aynı satırda aynı boyda, içerik ortada */
+.opts { align-items: stretch; }
+.opt { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+/* 6. Defter çizimindeki eğik kutular 1-2 px taşabilir: telefonda sayfa yana kaymasın */
+body { overflow-x: clip; }
+
+/* 7. Telefonda etkinlik başlığı: üstte "Ana sayfa" ve soru sayısı, altta başlık tam genişlikte */
+@media (max-width: 600px) {
+  .avh h2 { order: 3; flex-basis: 100%; }
+  .avh .pg { margin-inline-start: auto; }
+}
+
+/* 8. Sayfa kenar boşluğu: başlık ve etkinlik alanı aynı hizada, kutular ekran kenarına yapışmasın */
+.wrap.av { padding-left: max(4vw, 22px); padding-right: max(4vw, 22px); }
+@media (max-width: 480px) {
+  .wrap, .wrap.av { padding-left: 14px; padding-right: 14px; }
+}
+
+/* 9. Örnek satırı (etiket + Arapça cümle + hoparlör): etiket her zaman kendi satırında, cümlenin üstünde */
+.ozs { flex-wrap: wrap; }
+.ozs > small { flex-basis: 100%; text-align: right; margin: 0 !important; line-height: 1.1; }
