@@ -202,7 +202,7 @@ footer{position:relative;z-index:1;padding:20px 0 34px;color:var(--mute);font-si
       <button class="card" data-go="cesit"><span class="n">1</span><b>Hangi cümle?<span class="tag">kitap</span></b><span class="d">Cümle isim cümlesi mi, fiil cümlesi mi?</span></button>
       <button class="card" data-go="oge"><span class="n">2</span><b>Öğeleri bul<span class="tag">kitap</span></b><span class="d">Mübtedâ ve haberi, fiil ve fâili bul.</span></button>
       <button class="card" data-go="cevir"><span class="n">3</span><b>Cümleyi çevir<span class="tag">kitap</span></b><span class="d">İsim cümlesini fiil cümlesine, fiil cümlesini isim cümlesine çevir.</span></button>
-      <button class="card" data-go="haber"><span class="n">4</span><b>Uygun haberi seç<span class="tag">kitap</span></b><span class="d">Haber mübtedâya uysun: erkek-dişi, tekil-ikil-çoğul.</span></button>
+      <button class="card" data-go="haber"><span class="n">4</span><b>Uygun haberi seç<span class="tag">kitap</span></b><span class="d">Haber mübtedâya uysun: müzekker-müennes, müfred-müsennâ-cemi’.</span></button>
       <button class="card" data-go="sonh"><span class="n">5</span><b>Son harekesi<span class="tag">kitap</span></b><span class="d">Mübtedâ, haber ve fâil hangi harekeyle biter?</span></button>
       <button class="card" data-go="bosluk"><span class="n">6</span><b>Boşluğu doldur<span class="tag">kitap</span></b><span class="d">Cümleyi tamamlayan kelimeyi seç.</span></button>
       <button class="card" data-go="karisik"><span class="n">7</span><b>Karışık tekrar</b><span class="d">Hepsinden karışık 10 soru.</span></button>
@@ -279,13 +279,13 @@ const HOWTO = {
               `İsim cümlesini fiil cümlesine çevirirken ${CF('fiil')} başa gelir. Fiil cümlesini isim cümlesine çevirirken ${CI('isim')} başa gelir.`,
               `Yanlış koyduğun kelimeye dokunursan geri gider.`],
           ex: ['السِّبَاحَةُ تَحْرِقُ الدُّهُونَ', '<span class="cfi">تَحْرِقُ</span> السِّبَاحَةُ الدُّهُونَ']},
-  haber: {s: [`Mübtedâya bak: erkek mi, dişi mi? Tekil mi, ikil mi, çoğul mu?`,
+  haber: {s: [`Mübtedâya bak: müzekker mi, müennes mi? Müfred mi, müsennâ mı, cemi’ mi?`,
               `Haber de aynı olmalı. Uygun haberi seç.`,
-              `İnsan olmayanların çoğulunda haber çoğunlukla ${B('tekil ve dişil')} gelir.`],
+              `İnsan olmayanların cem’inde haber çoğunlukla ${B('müfred ve müennes')} gelir.`],
           ex: ['الْفَلَّاحُونَ نَشِيطُونَ', 'الْأَزْهَارُ جَمِيلَةٌ']},
   sonh: {s: [`Cümlede boş bırakılan kelimenin görevi yazılı: mübtedâ, haber ya da fâil.`,
              `Bu kelimenin son harekesi nasıl olmalı? Doğru yazılışı seç.`,
-             `Tekil mübtedâ, haber ve fâil ${B('merfûdur')}, alameti ${B('zammedir')} (ـُ ya da tenvinli ـٌ).`],
+             `Müfred mübtedâ, haber ve fâil ${B('merfûdur')}, alameti ${B('zammedir')} (ـُ ya da tenvinli ـٌ).`],
          ex: ['السَّمَاءُ صَافِيَةٌ', 'صَنَعَ الْعَامِلُ']},
   bosluk: {s: [`Cümleyi oku.`, `Boşluğa uyan kelimeyi seç. Cümle isim cümlesi mi, fiil cümlesi mi olacak? Fâil zammeli mi?`, `Doğru cümleyi dinle.`],
            ex: ['…… أَحْمَدُ مِضْرَبًا', '<span class="cfi">اشْتَرَى</span> أَحْمَدُ مِضْرَبًا']},
@@ -339,10 +339,10 @@ R.ozet = () => {
       <div class="form"><span class="cfl" style="border-color:var(--fl)">${AR('فِعْلٌ')}<b>fiil</b></span><span class="cfa" style="border-color:var(--fa)">${AR('فَاعِلٌ')}<b>fâil</b></span></div>
       <p>${B('Fâil')}, işi yapandır. Her fiilin bir fâili vardır ve fâil fiilden ${B('sonra')} gelir. "Kim yaptı?" diye sorarız.</p>
       <span class="lbl">Kitaptan örnekler</span>${ex(O.ff)}</section>
-    <div class="rule"><p>${B('Son hareke:')} Tekil mübtedâ, tekil haber ve tekil fâil ${B('merfûdur')}, alameti ${B('zammedir')}: ${AR('<span class="cmb">السَّمَاءُ</span> <span class="chb">صَافِيَةٌ</span>')} · ${AR('صَنَعَ <span class="cfa">الْعَامِلُ</span>')}</p></div>
+    <div class="rule"><p>${B('Son hareke:')} Müfred mübtedâ, müfred haber ve müfred fâil ${B('merfûdur')}, alameti ${B('zammedir')}: ${AR('<span class="cmb">السَّمَاءُ</span> <span class="chb">صَافِيَةٌ</span>')} · ${AR('صَنَعَ <span class="cfa">الْعَامِلُ</span>')}</p></div>
   </div>
   <div class="uy"><h3>Mübtedâ ile haberin uyumu</h3>
-    <p style="margin:0">Haber, mübtedâya ${B('erkeklik-dişilik')} ve ${B('sayı')} (tekil, ikil, çoğul) bakımından uyar. İnsan olmayanların çoğulunda haber çoğunlukla ${B('tekil ve dişil')} gelir.</p>
+    <p style="margin:0">Haber, mübtedâya ${B('müzekkerlik-müenneslik')} ve ${B('sayı')} (müfred, müsennâ, cemi’) bakımından uyar. İnsan olmayanların cem’inde haber çoğunlukla ${B('müfred ve müennes')} gelir.</p>
     <div class="uyg">${ex(O.uyum)}</div></div>`, false);
 };
 
@@ -440,7 +440,7 @@ function haber(b) {
   } else {
     miss(); bump(b); b.disabled = true;
     fb('no', q.k === 'anlam' ? 'Tekrar dene. Anlama bak.' : A.tries >= 2 ? `İpucu: ${q.n.replace(/[^:]*$/, '').replace(/:$/, '.')}`
-      : 'Tekrar dene. Mübtedâ erkek mi, dişi mi? Tekil mi, ikil mi, çoğul mu?');
+      : 'Tekrar dene. Mübtedâ müzekker mi, müennes mi? Müfred mi, müsennâ mı, cemi’ mi?');
   }
 }
 
@@ -457,8 +457,8 @@ function sonh(b) {
   if (b.dataset.o === q.ans) {
     b.classList.add('good'); $$('#act .opt').forEach(x => x.disabled = true);
     const bl = $('#bl'); bl.textContent = q.ans; bl.className = 'blank fill';
-    fb('ok', `Doğru! Tekil ${q.r} merfûdur, alameti zammedir: ${AR(esc(q.ans))}`); done(A.first, q.au);
-  } else { miss(); bump(b); b.disabled = true; fb('no', `Tekrar dene. Tekil ${q.r} merfûdur; alameti nedir?`); }
+    fb('ok', `Doğru! Müfred ${q.r} merfûdur, alameti zammedir: ${AR(esc(q.ans))}`); done(A.first, q.au);
+  } else { miss(); bump(b); b.disabled = true; fb('no', `Tekrar dene. Müfred ${q.r} merfûdur; alameti nedir?`); }
 }
 
 /* 6. boşluğu doldur */

@@ -257,16 +257,16 @@ const CY = t => `<b class="cya">${t}</b>`, CU = t => `<b class="cuz">${t}</b>`, 
 const HOWTO = {
   yu: {s: [`İşaret ismini oku. Hoparlöre dokunup dinleyebilirsin.`,
            `Önce seç: ${CY('yakını')} mı gösteriyor, ${CU('uzağı')} mı?`,
-           `Sonra seç: kimi gösteriyor? Tekil erkek, tekil dişi, ikil, çoğul ya da yer.`],
+           `Sonra seç: kimi gösteriyor? Müfred müzekker, müfred müennes, müsennâ, cemi’ ya da yer.`],
        ex: ['<span class="cya">هَذَا</span> طَالِبٌ', '<span class="cuz">ذَلِكَ</span> طَالِبٌ']},
   isec: {s: [`Cümleyi oku. Üstteki etikete bak: ${CY('yakındaki')} mi, ${CU('uzaktaki')} mi gösteriliyor?`,
-             `Sonraki kelimeye bak: erkek mi, dişi mi? Tekil mi, ikil mi, çoğul mu?`,
-             `Uygun işaret ismini seç. İnsan olmayanların çoğulunu ${AR('هَذِهِ')} ve ${AR('تِلْكَ')} gösterir.`],
+             `Sonraki kelimeye bak: müzekker mi, müennes mi? Müfred mi, müsennâ mı, cemi’ mi?`,
+             `Uygun işaret ismini seç. İnsan olmayanların cem’ini ${AR('هَذِهِ')} ve ${AR('تِلْكَ')} gösterir.`],
          ex: ['…… طَالِبَتَانِ', '<span class="cya">هَاتَانِ</span> طَالِبَتَانِ']},
-  devam: {s: [`İşaret ismine bak: erkek mi, dişi mi? Tekil mi, ikil mi, çoğul mu?`, `Ona uyan kelimeyi seç.`],
+  devam: {s: [`İşaret ismine bak: müzekker mi, müennes mi? Müfred mi, müsennâ mı, cemi’ mi?`, `Ona uyan kelimeyi seç.`],
           ex: ['هَاتَانِ ……', 'هَاتَانِ طَالِبَتَانِ']},
   cevir: {s: [`Üstteki cümleyi oku.`, `İşaret ismini değiştir: yakını ${CU('uzağa')}, uzağı ${CY('yakına')} çevir.`,
-              `Diğer kelimeler aynı kalır. Erkek-dişi ve sayı da aynı kalır.`],
+              `Diğer kelimeler aynı kalır. Müzekker-müennes ve sayı da aynı kalır.`],
           ex: ['<span class="cya">هَذَا</span> طَالِبٌ', '<span class="cuz">ذَلِكَ</span> طَالِبٌ']},
   oge: {s: [`Cümle işaret ismiyle başlıyor. Başta gelen işaret ismi ${CM('mübtedâdır')}: önce ona dokun.`,
             `Sonra ${CH('habere')} dokun. Haber, cümlenin anlamını tamamlayan kelimedir.`,
@@ -314,8 +314,8 @@ function optAnswer(b, q, okHtml, noHtml, fill) {
 const R = {};
 
 /* A. özet */
-const SIRA = [['mm', 'Tekil erkek', 'haza', 'zalike'], ['mf', 'Tekil dişi', 'hazihi', 'tilke'], ['sm', 'İkil erkek', 'hazani', 'zanike'],
-              ['sf', 'İkil dişi', 'hatani', 'tanike'], ['c', 'Çoğul (erkek ve dişi)', 'haulai', 'ulaike'], ['y', 'Yer', 'huna', 'hunake']];
+const SIRA = [['mm', 'Müfred müzekker', 'haza', 'zalike'], ['mf', 'Müfred müennes', 'hazihi', 'tilke'], ['sm', 'Müsennâ müzekker', 'hazani', 'zanike'],
+              ['sf', 'Müsennâ müennes', 'hatani', 'tanike'], ['c', 'Cemi’ (müzekker ve müennes)', 'haulai', 'ulaike'], ['y', 'Yer', 'huna', 'hunake']];
 R.ozet = () => {
   const O = V.ozet, K = Object.fromEntries(V.isimler.map(x => [x.k, x]));
   const cell = (k, d) => `<button class="cell ${d}" data-say="${esc(O.ornek[k])}"><span class="ar w">${esc(K[k].ar)}</span><span class="ar e">${esc(O.ornekAr[k])}</span><small>${esc(K[k].tr)}</small></button>`;
@@ -324,8 +324,8 @@ R.ozet = () => {
   <div class="tbl"><div class="h y">Yakın ${AR('قَرِيبٌ')}</div><div class="h u">Uzak ${AR('بَعِيدٌ')}</div><div class="h t"></div>
     ${SIRA.map(([, lab, y, u]) => cell(y, 'y') + cell(u, 'u') + `<div class="lab">${lab}</div>`).join('')}</div>
   <div class="ozrow">
-    <section class="ozp"><h3>Uyum</h3><p>İşaret ismi, gösterdiği isme ${B('erkeklik-dişilik')} ve ${B('sayı')} bakımından uyar. Çoğulda erkek ve dişi için aynı kelime kullanılır.</p>
-      <p>İnsan olmayanların çoğulunu ${B('tekil dişi')} işaret ismi gösterir:</p>${ex(O.gayri)}</section>
+    <section class="ozp"><h3>Uyum</h3><p>İşaret ismi, gösterdiği isme ${B('müzekkerlik-müenneslik')} ve ${B('sayı')} bakımından uyar. Cem’de müzekker ve müennes için aynı kelime kullanılır.</p>
+      <p>İnsan olmayanların cem’ini ${B('müfred müennes')} işaret ismi gösterir:</p>${ex(O.gayri)}</section>
     <section class="ozp"><h3>Başta gelirse: mübtedâ</h3><p>Cümlenin başındaki işaret ismi ${CM('mübtedâdır')}; anlamı tamamlayan kelime ${CH('haberdir')}.</p>
       <p>İşaret isminden sonra ${AR('الـ')}'li isim gelirse haber ondan sonraki kelimedir.</p>${ex(O.mub)}</section>
     <section class="ozp"><h3>Yazılışı</h3><p>Bazı harfler okunur ama yazılmaz; bazıları yazılır ama okunmaz.</p>
@@ -335,7 +335,7 @@ R.ozet = () => {
 };
 
 /* 1. yakın mı, uzak mı? */
-const TURS = [['mm', 'Tekil erkek'], ['mf', 'Tekil dişi'], ['sm', 'İkil erkek'], ['sf', 'İkil dişi'], ['c', 'Çoğul'], ['y', 'Yer']];
+const TURS = [['mm', 'Müfred müzekker'], ['mf', 'Müfred müennes'], ['sm', 'Müsennâ müzekker'], ['sf', 'Müsennâ müennes'], ['c', 'Cemi’'], ['y', 'Yer']];
 R.yu = q => {
   A.step = 1;
   shell(`<p class="ins" id="ins">1. Bu işaret ismi yakını mı, uzağı mı gösterir?</p>
@@ -367,7 +367,7 @@ R.isec = q => {
     <div class="fb" id="fb"></div>${nxBtn()}`);
 };
 const isec = b => { const q = cur(); optAnswer(b, q, `Doğru! ${AR(esc(q.s))} — ${q.n}`,
-  () => A.tries >= 2 ? `İpucu: ${q.n}` : 'Tekrar dene. Sonraki kelime erkek mi, dişi mi? Tekil mi, ikil mi, çoğul mu?', isrHtml(q.ans)); };
+  () => A.tries >= 2 ? `İpucu: ${q.n}` : 'Tekrar dene. Sonraki kelime müzekker mi, müennes mi? Müfred mi, müsennâ mı, cemi’ mi?', isrHtml(q.ans)); };
 
 /* 3. uygun devamı bul */
 R.devam = q => {
@@ -376,7 +376,7 @@ R.devam = q => {
     <div class="fb" id="fb"></div>${nxBtn()}`);
 };
 const devam = b => { const q = cur(); optAnswer(b, q, `Doğru! ${q.n}`,
-  () => A.tries >= 2 ? `İpucu: ${q.n}` : `Tekrar dene. ${AR(esc(q.isr))} kimi gösterir: tekil mi, ikil mi, çoğul mu? Erkek mi, dişi mi?`, esc(q.ans)); };
+  () => A.tries >= 2 ? `İpucu: ${q.n}` : `Tekrar dene. ${AR(esc(q.isr))} kimi gösterir: müfred mi, müsennâ mı, cemi’ mi? Müzekker mi, müennes mi?`, esc(q.ans)); };
 
 /* 4. yakını uzağa çevir */
 R.cevir = q => {
@@ -388,7 +388,7 @@ R.cevir = q => {
     <div class="fb" id="fb"></div>${nxBtn()}`);
 };
 const cevir = b => { const q = cur(); optAnswer(b, q, `Doğru! ${AR(esc(q.s))}`,
-  () => A.tries >= 2 ? `İpucu: ${AR(esc(q.ans))}` : `Tekrar dene. Erkek-dişi ve sayı aynı kalır; yalnızca ${q.y === 'u' ? 'yakın → uzak' : 'uzak → yakın'} olur.`, isrHtml(q.ans)); };
+  () => A.tries >= 2 ? `İpucu: ${AR(esc(q.ans))}` : `Tekrar dene. Müzekker-müennes ve sayı aynı kalır; yalnızca ${q.y === 'u' ? 'yakın → uzak' : 'uzak → yakın'} olur.`, isrHtml(q.ans)); };
 
 /* 5. mübtedâ ve haber */
 R.oge = q => {
@@ -441,7 +441,7 @@ function yazim(b) {
 const tag = (arr, t) => arr.map(q => ({...q, _t: t}));
 const easyHard = (arr, nE, nH) => [...pick(arr.filter(q => !q.z), nE), ...pick(arr.filter(q => q.z), nH)];
 const IKIL_UZAK = ['ذَانِكَ', 'تَانِكَ'];
-/* uzak ikil (ذانك/تانك) her listede en az bir kez gelsin */
+/* uzak müsennâ (ذانك/تانك) her listede en az bir kez gelsin */
 function withFar2(list, pool, key) {
   if (list.some(q => IKIL_UZAK.includes(q[key]))) return list;
   const c = pick(pool.filter(q => IKIL_UZAK.includes(q[key]) && !list.includes(q)), 1);
