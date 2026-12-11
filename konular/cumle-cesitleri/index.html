@@ -185,7 +185,7 @@ footer{position:relative;z-index:1;padding:20px 0 34px;color:var(--mute);font-si
 </head>
 <body>
 <header class="top"><div class="wrap hrow">
-  <div><a class="allk" href="../../">← Tüm konular</a><br><span class="tab">Arapça hazırlık</span><h1>Cümle çeşitleri</h1><p>Cümle-i ismiyye ve cümle-i fi’liyye</p></div>
+  <div><a class="allk" href="../../">← Tüm konular</a><br><span class="tab">Arapça hazırlık</span><h1>Cümle çeşitleri</h1><p>Cümle-i ismiyye ve cümle-i fi’liyye</p><p class="kitler">Kitapta: <span class="kit k3">3. kitap s.44–47, 93–105</span> <span class="kit k4">4. kitap s.17, 27</span></p></div>
   <p class="ar">الْجُمْلَةُ: اسْمِيَّةٌ، فِعْلِيَّةٌ</p>
 </div></header>
 
@@ -200,13 +200,13 @@ footer{position:relative;z-index:1;padding:20px 0 34px;color:var(--mute);font-si
     <p>Önce konu özetine bak, sonra sırayla çöz. Cümleler kitabımızdan.</p>
     <div class="cards">
       <button class="card" data-go="ozet"><span class="n">A</span><b>Konu özeti</b><span class="d">Cümle-i ismiyye, cümle-i fi’liyye, öğeleri ve uyum. Dokun, dinle.</span></button>
-      <button class="card" data-go="cesit"><span class="n">1</span><b>Hangi cümle?<span class="tag">kitap</span></b><span class="d">Cümle, cümle-i ismiyye mi, cümle-i fi’liyye mi?</span></button>
-      <button class="card" data-go="oge"><span class="n">2</span><b>Öğeleri bul<span class="tag">kitap</span></b><span class="d">Mübtedâ ve haberi, fiil ve fâili bul.</span></button>
-      <button class="card" data-go="cevir"><span class="n">3</span><b>Cümleyi çevir<span class="tag">kitap</span></b><span class="d">Cümle-i ismiyyeyi cümle-i fi’liyyeye, cümle-i fi’liyyeyi cümle-i ismiyyeye çevir.</span></button>
-      <button class="card" data-go="haber"><span class="n">4</span><b>Uygun haberi seç<span class="tag">kitap</span></b><span class="d">Haber mübtedâya uysun: müzekker-müennes, müfred-müsennâ-cemi’.</span></button>
-      <button class="card" data-go="sonh"><span class="n">5</span><b>Son harekesi<span class="tag">kitap</span></b><span class="d">Mübtedâ, haber ve fâil hangi harekeyle biter?</span></button>
-      <button class="card" data-go="bosluk"><span class="n">6</span><b>Boşluğu doldur<span class="tag">kitap</span></b><span class="d">Cümleyi tamamlayan kelimeyi seç.</span></button>
-      <button class="card" data-go="karisik"><span class="n">7</span><b>Karışık tekrar</b><span class="d">Hepsinden karışık 10 soru.</span></button>
+      <button class="card" data-go="cesit"><span class="n">1</span><b>Hangi cümle? <span class="kit k3">3. kitap s.44–46</span> <span class="kit k4">4. kitap s.17, 27</span></b><span class="d">Cümle, cümle-i ismiyye mi, cümle-i fi’liyye mi?</span></button>
+      <button class="card" data-go="oge"><span class="n">2</span><b>Öğeleri bul <span class="kit k3">3. kitap s.93–94, 104–105</span> <span class="kit k4">4. kitap s.17, 27</span></b><span class="d">Mübtedâ ve haberi, fiil ve fâili bul.</span></button>
+      <button class="card" data-go="cevir"><span class="n">3</span><b>Cümleyi çevir <span class="kit k3">3. kitap s.46</span></b><span class="d">Cümle-i ismiyyeyi cümle-i fi’liyyeye, cümle-i fi’liyyeyi cümle-i ismiyyeye çevir.</span></button>
+      <button class="card" data-go="haber"><span class="n">4</span><b>Uygun haberi seç <span class="kit k3">3. kitap s.94, 97–99</span></b><span class="d">Haber mübtedâya uysun: müzekker-müennes, müfred-müsennâ-cemi’.</span></button>
+      <button class="card" data-go="sonh"><span class="n">5</span><b>Son harekesi <span class="kit k3">3. kitap s.93–105</span></b><span class="d">Mübtedâ, haber ve fâil hangi harekeyle biter?</span></button>
+      <button class="card" data-go="bosluk"><span class="n">6</span><b>Boşluğu doldur <span class="kit k3">3. kitap s.47, 105</span></b><span class="d">Cümleyi tamamlayan kelimeyi seç.</span></button>
+      <button class="card" data-go="karisik"><span class="n">7</span><b>Karışık tekrar <span class="kit k3">3. kitap</span> <span class="kit k4">4. kitap</span></b><span class="d">Hepsinden karışık 10 soru.</span></button>
     </div>
   </section>
 </main>
@@ -328,13 +328,13 @@ R.ozet = () => {
   const ex = arr => arr.map(e => `<div class="ozs">${e.tr ? `<small>${esc(e.tr)}</small>` : ''}${AR(esc(e.ar))}${spk(e.au, 1)}</div>`).join('');
   shell(`<p class="ins">Arapçada cümle ikiye ayrılır. Hangisi olduğunu ${B('ilk kelime')} gösterir.</p>
   <div class="oz">
-    <section class="ozp" style="border-color:var(--is)"><h3 class="cis">Cümle-i ismiyye <span class="ar alt">الْجُمْلَةُ الاسْمِيَّةُ</span></h3>
+    <section class="ozp" style="border-color:var(--is)"><h3 class="cis">Cümle-i ismiyye  <span class="kit k3">3. kitap s.44, 93</span> <span class="ar alt">الْجُمْلَةُ الاسْمِيَّةُ</span></h3>
       <p>${B('İsimle')} başlar.</p>${ex(O.i)}
       <span class="lbl">Öğeleri</span>
       <div class="form"><span class="cmb" style="border-color:var(--mb)">${AR('مُبْتَدَأٌ')}<b>mübtedâ</b></span><span class="chb" style="border-color:var(--hb)">${AR('خَبَرٌ')}<b>haber</b></span></div>
       <p>Cümleye başladığımız isim ${B('mübtedâ')}; cümlenin anlamını tamamlayan isim ${B('haberdir')}. Mübtedâ her zaman bir habere ihtiyaç duyar.</p>
       <span class="lbl">Kitaptan örnek</span>${ex(O.mh.slice(0, 1))}<span class="lbl">Mübtedâ zamir ya da ism-i işaret de olabilir</span>${ex(O.mh.slice(1))}</section>
-    <section class="ozp" style="border-color:var(--fi)"><h3 class="cfi">Cümle-i fi’liyye <span class="ar alt">الْجُمْلَةُ الْفِعْلِيَّةُ</span></h3>
+    <section class="ozp" style="border-color:var(--fi)"><h3 class="cfi">Cümle-i fi’liyye  <span class="kit k3">3. kitap s.44, 104</span> <span class="ar alt">الْجُمْلَةُ الْفِعْلِيَّةُ</span></h3>
       <p>${B('Fiille')} başlar.</p>${ex(O.f)}
       <span class="lbl">Öğeleri</span>
       <div class="form"><span class="cfl" style="border-color:var(--fl)">${AR('فِعْلٌ')}<b>fiil</b></span><span class="cfa" style="border-color:var(--fa)">${AR('فَاعِلٌ')}<b>fâil</b></span></div>
@@ -342,7 +342,7 @@ R.ozet = () => {
       <span class="lbl">Kitaptan örnekler</span>${ex(O.ff)}</section>
     <div class="rule"><p>${B('Son hareke:')} Müfred mübtedâ, müfred haber ve müfred fâil ${B('merfûdur')}, alameti ${B('zammedir')}: ${AR('<span class="cmb">السَّمَاءُ</span> <span class="chb">صَافِيَةٌ</span>')} · ${AR('صَنَعَ <span class="cfa">الْعَامِلُ</span>')}</p></div>
   </div>
-  <div class="uy"><h3>Mübtedâ ile haberin uyumu</h3>
+  <div class="uy"><h3>Mübtedâ ile haberin uyumu <span class="kit k3">3. kitap s.97</span></h3>
     <p style="margin:0">Haber, mübtedâya ${B('müzekkerlik-müenneslik')} ve ${B('aded')} (müfred, müsennâ, cemi’) bakımından uyar. Gayr-i âkil cemi’de haber çoğunlukla ${B('müfred ve müennes')} gelir.</p>
     <div class="uyg">${ex(O.uyum)}</div></div>`, false);
 };
@@ -514,7 +514,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-again]')) { START[A.name](); window.scrollTo(0, 0); return; }
   const say = e.target.closest('[data-say]'); if (say) { play(say.dataset.say); return; }
   if ($('#act').hidden) return;
-  if (e.target.closest('#nx')) { nextQ(); window.scrollTo({top: 0}); return; }
+  if (e.target.closest('#nx')) { { const y0 = $('#act .box')?.getBoundingClientRect().top; nextQ(); const b1 = $('#act .box'); if (b1 && y0 != null) window.scrollBy(0, b1.getBoundingClientRect().top - Math.max(y0, 8)); } /* sonraki soruda ekran yerinde kalsın */ return; }
   const n = A.cur;
   if (n === 'cesit') { const b = e.target.closest('.tb'); if (b && !b.disabled) cesit(b); }
   if (n === 'oge') { const c = e.target.closest('.wc'); if (c && !c.disabled) oge(c); }

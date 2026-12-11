@@ -189,7 +189,7 @@ footer{position:relative;z-index:1;padding:20px 0 34px;color:var(--mute);font-si
 </head>
 <body>
 <header class="top"><div class="wrap hrow">
-  <div><a class="allk" href="../../">← Tüm konular</a><br><span class="tab">Arapça hazırlık</span><h1>Kelimenin çeşitleri ve alametleri</h1><p>Fiil, isim, harf ve alametleri</p></div>
+  <div><a class="allk" href="../../">← Tüm konular</a><br><span class="tab">Arapça hazırlık</span><h1>Kelimenin çeşitleri ve alametleri</h1><p>Fiil, isim, harf ve alametleri</p><p class="kitler">Kitapta: <span class="kit k3">3. kitap s.5–7, 35–36, 83–85</span> <span class="kit k4">4. kitap s.4–5</span></p></div>
   <p class="ar">الْكَلِمَةُ: فِعْلٌ، اسْمٌ، حَرْفٌ</p>
 </div></header>
 
@@ -204,12 +204,12 @@ footer{position:relative;z-index:1;padding:20px 0 34px;color:var(--mute);font-si
     <p>Önce alametlere bak, sonra sırayla çöz. Kelimeler ve cümleler kitabımızdan.</p>
     <div class="cards">
       <button class="card" data-go="ozet"><span class="n">A</span><b>Alametler</b><span class="d">Fiil, isim ve harfin alametleri. Dokun, dinle.</span></button>
-      <button class="card" data-go="kutu"><span class="n">1</span><b>Hangi kutu?<span class="tag">kitap</span></b><span class="d">Kelime fiil mi, isim mi, harf mi?</span></button>
-      <button class="card" data-go="cumle"><span class="n">2</span><b>Cümlede bul<span class="tag">kitap</span></b><span class="d">Cümledeki kelimeleri üç renkle boya.</span></button>
-      <button class="card" data-go="alamet"><span class="n">3</span><b>Alameti bul<span class="tag">kitap</span></b><span class="d">Fiili bul ve alametini seç; ismin alametlerini işaretle.</span></button>
-      <button class="card" data-go="tenvin"><span class="n">4</span><b>Tenvin mi, <span class="ar">الـ</span> mi?<span class="tag">kitap</span></b><span class="d">Bu kelimeye tenvin ya da <span class="ar">الـ</span> yazılabilir mi?</span></button>
-      <button class="card" data-go="bosluk"><span class="n">5</span><b>Boşluğu doldur<span class="tag">kitap</span></b><span class="d">Uygun fiili, ismi ya da harfi seç.</span></button>
-      <button class="card" data-go="karisik"><span class="n">6</span><b>Karışık tekrar</b><span class="d">Hepsinden karışık 10 soru.</span></button>
+      <button class="card" data-go="kutu"><span class="n">1</span><b>Hangi kutu? <span class="kit k3">3. kitap s.5, 35, 85</span></b><span class="d">Kelime fiil mi, isim mi, harf mi?</span></button>
+      <button class="card" data-go="cumle"><span class="n">2</span><b>Cümlede bul <span class="kit k3">3. kitap s.5–6, 35, 85</span></b><span class="d">Cümledeki kelimeleri üç renkle boya.</span></button>
+      <button class="card" data-go="alamet"><span class="n">3</span><b>Alameti bul <span class="kit k3">3. kitap s.83</span> <span class="kit k4">4. kitap s.4–5</span></b><span class="d">Fiili bul ve alametini seç; ismin alametlerini işaretle.</span></button>
+      <button class="card" data-go="tenvin"><span class="n">4</span><b>Tenvin mi, <span class="ar">الـ</span> mi? <span class="kit k3">3. kitap s.83–84</span></b><span class="d">Bu kelimeye tenvin ya da <span class="ar">الـ</span> yazılabilir mi?</span></button>
+      <button class="card" data-go="bosluk"><span class="n">5</span><b>Boşluğu doldur <span class="kit k3">3. kitap s.6–7, 36</span></b><span class="d">Uygun fiili, ismi ya da harfi seç.</span></button>
+      <button class="card" data-go="karisik"><span class="n">6</span><b>Karışık tekrar <span class="kit k3">3. kitap</span> <span class="kit k4">4. kitap</span></b><span class="d">Hepsinden karışık 10 soru.</span></button>
     </div>
   </section>
 </main>
@@ -327,19 +327,19 @@ R.ozet = () => {
   const ex = arr => arr.map(e => `<div class="ozs">${AR(esc(e.ar))}${spk(e.au, 1)}</div>`).join('');
   shell(`<p class="ins">Kelime üçe ayrılır. Her birinin alametlerine bak, kelimelere dokunup dinle.</p>
   <div class="oz">
-    <section class="ozp t-f" style="border-color:var(--fi)"><h3>Fiil <span class="ar alt">فِعْلٌ</span></h3>${ws(O.f.w)}
+    <section class="ozp t-f" style="border-color:var(--fi)"><h3>Fiil  <span class="kit k3">3. kitap s.5</span> <span class="kit k4">4. kitap s.4–5</span> <span class="ar alt">فِعْلٌ</span></h3>${ws(O.f.w)}
       <span class="lbl">Önüne gelir:</span>${ws(O.f.on, 'al')}
       <p>Bu harflerden sonra her zaman bir fiil gelir.</p>
       <span class="lbl">Mâzinin sonuna gelir:</span>${ws(O.f.son, 'al')}
       <span class="lbl">Kitaptan örnekler</span>${ex(O.f.ex)}</section>
-    <section class="ozp t-i" style="border-color:var(--is)"><h3>İsim <span class="ar alt">اسْمٌ</span></h3>${ws(O.i.w)}
+    <section class="ozp t-i" style="border-color:var(--is)"><h3>İsim  <span class="kit k3">3. kitap s.83</span> <span class="ar alt">اسْمٌ</span></h3>${ws(O.i.w)}
       <span class="lbl">1. İnsan, hayvan, bitki, eşya ya da mekân bildirir</span>${ws(O.i.ex)}
       <span class="lbl">2. Sonu ${AR('ة')} ile bitebilir</span>${ws(O.i.ta, 'al')}
       <span class="lbl">3. Başında ${AR('الـ')} olabilir</span>${ws(O.i.al, 'al')}
       <span class="lbl">4. Sonunda tenvin olabilir</span>${ws(O.i.tn, 'al')}
       <div class="rule"><p>${AR('الـ')} ile tenvin bir arada olmaz:</p>
         <div class="rex"><span>${AR('الطَّالِبُ')} <b class="ok">✓</b></span><span>${AR('طَالِبٌ')} <b class="ok">✓</b></span><span>${AR('الطَّالِبٌ')} <b class="no">✗</b></span></div></div></section>
-    <section class="ozp t-h" style="border-color:var(--ha)"><h3>Harf <span class="ar alt">حَرْفٌ</span></h3>
+    <section class="ozp t-h" style="border-color:var(--ha)"><h3>Harf  <span class="kit k3">3. kitap s.35</span> <span class="ar alt">حَرْفٌ</span></h3>
       <span class="lbl">Tek başına anlamı yoktur</span>${ws(O.h.w)}
       <span class="lbl">Kitaptan örnek</span>${ex(O.h.ex)}</section>
   </div>`, false);
@@ -511,7 +511,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-again]')) { START[A.name](); window.scrollTo(0, 0); return; }
   const say = e.target.closest('[data-say]'); if (say) { play(say.dataset.say); return; }
   if ($('#act').hidden) return;
-  if (e.target.closest('#nx')) { nextQ(); window.scrollTo({top: 0}); return; }
+  if (e.target.closest('#nx')) { { const y0 = $('#act .box')?.getBoundingClientRect().top; nextQ(); const b1 = $('#act .box'); if (b1 && y0 != null) window.scrollBy(0, b1.getBoundingClientRect().top - Math.max(y0, 8)); } /* sonraki soruda ekran yerinde kalsın */ return; }
   const q = A.list && cur(), n = A.cur;
   if (n === 'kutu') { const b = e.target.closest('.tb'); if (b && !b.disabled) kutu(b); }
   if (n === 'cumle') {

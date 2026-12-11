@@ -40,3 +40,13 @@ body { overflow-x: clip; }
 /* 9. Örnek satırı (etiket + Arapça cümle + hoparlör): etiket her zaman kendi satırında, cümlenin üstünde */
 .ozs { flex-wrap: wrap; }
 .ozs > small { flex-basis: 100%; text-align: right; margin: 0 !important; line-height: 1.1; }
+
+/* 10. Kitap etiketi: konu, etkinlik ya da bölüm hangi kitapta geçiyor? Öğrenci henüz gelmediği kitabı tanısın.
+   Kullanım: <span class="kit k4">4. kitap s.17</span> — renk kitap numarasına göre. */
+.kit { display: inline-block; font: 800 12px/1 Nunito, sans-serif; padding: 4px 9px 3px; border-radius: 999px;
+  border: 2px solid currentColor; background: #fff; white-space: nowrap; vertical-align: middle;
+  letter-spacing: 0; text-transform: none; direction: ltr; }
+.kit.k1 { color: #2b8a3e; } .kit.k2 { color: #1971c2; } .kit.k3 { color: #d9480f; } .kit.k4 { color: #7048e8; }
+.kitler { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0 0; font-weight: 700; font-size: 14px; }
+.card b .kit, h3 .kit { margin-inline-start: 6px; }
+.card .kits { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }

@@ -172,7 +172,7 @@ footer{position:relative;z-index:1;padding:20px 0 34px;color:var(--mute);font-si
 </head>
 <body>
 <header class="top"><div class="wrap hrow">
-  <div><a class="allk" href="../../">← Tüm konular</a><br><span class="tab">Arapça hazırlık</span><h1>İsm-i işaretler</h1><p>Yakın ve uzak ism-i işaretler</p></div>
+  <div><a class="allk" href="../../">← Tüm konular</a><br><span class="tab">Arapça hazırlık</span><h1>İsm-i işaretler</h1><p>Yakın ve uzak ism-i işaretler</p><p class="kitler">Kitapta: <span class="kit k1">1. kitap s.34</span> <span class="kit k2">2. kitap s.14–16</span> <span class="kit k4">4. kitap s.25–34</span></p></div>
   <p class="ar">أَسْمَاءُ الْإِشَارَةِ</p>
 </div></header>
 
@@ -187,13 +187,13 @@ footer{position:relative;z-index:1;padding:20px 0 34px;color:var(--mute);font-si
     <p>Önce konu özetine bak, sonra sırayla çöz. Cümleler kitabımızdan.</p>
     <div class="cards">
       <button class="card" data-go="ozet"><span class="n">A</span><b>Konu özeti</b><span class="d">Yakın ve uzak ism-i işaretler, uyum, mübtedâ, yazılış. Dokun, dinle.</span></button>
-      <button class="card" data-go="yu"><span class="n">1</span><b>Yakın mı, uzak mı?<span class="tag">kitap</span></b><span class="d">İsm-i işaret yakını mı, uzağı mı gösterir? Kimi gösterir?</span></button>
-      <button class="card" data-go="isec"><span class="n">2</span><b>Uygun ism-i işaret<span class="tag">kitap</span></b><span class="d"><span class="ar">…… طَالِبَتَانِ</span> Boşluğa uyan ism-i işareti seç.</span></button>
-      <button class="card" data-go="devam"><span class="n">3</span><b>Uygun devamı bul<span class="tag">kitap</span></b><span class="d"><span class="ar">هَاتَانِ ……</span> İsm-i işarete uyan kelimeyi seç.</span></button>
-      <button class="card" data-go="cevir"><span class="n">4</span><b>Yakını uzağa çevir<span class="tag">kitap</span></b><span class="d">Yakını uzağa, uzağı yakına çevir.</span></button>
-      <button class="card" data-go="oge"><span class="n">5</span><b>Mübtedâ ve haber<span class="tag">kitap</span></b><span class="d">Başta gelen ism-i işaret mübtedâdır. Haberi bul.</span></button>
-      <button class="card" data-go="yazim"><span class="n">6</span><b>Doğru yazılış<span class="tag">kitap</span></b><span class="d"><span class="ar">هَذَا</span> mı, <span class="ar">هَاذَا</span> mı?</span></button>
-      <button class="card" data-go="karisik"><span class="n">7</span><b>Karışık tekrar</b><span class="d">Hepsinden karışık 10 soru.</span></button>
+      <button class="card" data-go="yu"><span class="n">1</span><b>Yakın mı, uzak mı? <span class="kit k1">1. kitap s.34</span> <span class="kit k2">2. kitap s.15–16</span></b><span class="d">İsm-i işaret yakını mı, uzağı mı gösterir? Kimi gösterir?</span></button>
+      <button class="card" data-go="isec"><span class="n">2</span><b>Uygun ism-i işaret <span class="kit k1">1. kitap s.34</span> <span class="kit k2">2. kitap s.16</span></b><span class="d"><span class="ar">…… طَالِبَتَانِ</span> Boşluğa uyan ism-i işareti seç.</span></button>
+      <button class="card" data-go="devam"><span class="n">3</span><b>Uygun devamı bul <span class="kit k2">2. kitap s.14–16</span></b><span class="d"><span class="ar">هَاتَانِ ……</span> İsm-i işarete uyan kelimeyi seç.</span></button>
+      <button class="card" data-go="cevir"><span class="n">4</span><b>Yakını uzağa çevir <span class="kit k2">2. kitap s.15</span></b><span class="d">Yakını uzağa, uzağı yakına çevir.</span></button>
+      <button class="card" data-go="oge"><span class="n">5</span><b>Mübtedâ ve haber <span class="kit k4">4. kitap s.27–30</span></b><span class="d">Başta gelen ism-i işaret mübtedâdır. Haberi bul.</span></button>
+      <button class="card" data-go="yazim"><span class="n">6</span><b>Doğru yazılış <span class="kit k4">4. kitap s.32–33</span></b><span class="d"><span class="ar">هَذَا</span> mı, <span class="ar">هَاذَا</span> mı?</span></button>
+      <button class="card" data-go="karisik"><span class="n">7</span><b>Karışık tekrar <span class="kit k1">1. kitap</span> <span class="kit k2">2. kitap</span> <span class="kit k4">4. kitap</span></b><span class="d">Hepsinden karışık 10 soru.</span></button>
     </div>
   </section>
 </main>
@@ -325,11 +325,11 @@ R.ozet = () => {
   <div class="tbl"><div class="h y">Yakın <span class="ar alt">قَرِيبٌ</span></div><div class="h u">Uzak <span class="ar alt">بَعِيدٌ</span></div><div class="h t"></div>
     ${SIRA.map(([, lab, y, u]) => cell(y, 'y') + cell(u, 'u') + `<div class="lab">${lab}</div>`).join('')}</div>
   <div class="ozrow">
-    <section class="ozp"><h3>Uyum</h3><p>İsm-i işaret, gösterdiği isme ${B('müzekkerlik-müenneslik')} ve ${B('aded')} bakımından uyar. Cem’de müzekker ve müennes için aynı kelime kullanılır.</p>
+    <section class="ozp"><h3>Uyum <span class="kit k2">2. kitap s.16</span></h3><p>İsm-i işaret, gösterdiği isme ${B('müzekkerlik-müenneslik')} ve ${B('aded')} bakımından uyar. Cem’de müzekker ve müennes için aynı kelime kullanılır.</p>
       <p>Gayr-i âkil cemi’yi ${B('müfred müennes')} ism-i işaret gösterir:</p>${ex(O.gayri)}</section>
-    <section class="ozp"><h3>Başta gelirse: mübtedâ</h3><p>Cümlenin başındaki ism-i işaret ${CM('mübtedâdır')}; anlamı tamamlayan kelime ${CH('haberdir')}.</p>
+    <section class="ozp"><h3>Başta gelirse: mübtedâ <span class="kit k4">4. kitap s.27</span></h3><p>Cümlenin başındaki ism-i işaret ${CM('mübtedâdır')}; anlamı tamamlayan kelime ${CH('haberdir')}.</p>
       <p>İsm-i işaretten sonra ${AR('الـ')}'li isim gelirse haber ondan sonraki kelimedir.</p>${ex(O.mub)}</section>
-    <section class="ozp"><h3>Yazılışı</h3><p>Bazı harfler okunur ama yazılmaz; bazıları yazılır ama okunmaz.</p>
+    <section class="ozp"><h3>Yazılışı <span class="kit k4">4. kitap s.32</span></h3><p>Bazı harfler okunur ama yazılmaz; bazıları yazılır ama okunmaz.</p>
       <div class="yz">${[['هَذَا', 'هَاذَا'], ['هَذِهِ', 'هَاذِهِ'], ['هَذَانِ', 'هَاذَانِ'], ['هَؤُلَاءِ', 'هَاؤُلَاءِ'], ['ذَلِكَ', 'ذَالِكَ'], ['أُولَئِكَ', 'أُلَائِكَ']]
         .map(([d, o]) => `<span>${AR(d)} <small>okunuşu</small> ${AR(o)}</span>`).join('')}</div></section>
   </div>`, false);
@@ -476,7 +476,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-again]')) { START[A.name](); window.scrollTo(0, 0); return; }
   const say = e.target.closest('[data-say]'); if (say) { play(say.dataset.say); return; }
   if ($('#act').hidden) return;
-  if (e.target.closest('#nx')) { nextQ(); window.scrollTo({top: 0}); return; }
+  if (e.target.closest('#nx')) { { const y0 = $('#act .box')?.getBoundingClientRect().top; nextQ(); const b1 = $('#act .box'); if (b1 && y0 != null) window.scrollBy(0, b1.getBoundingClientRect().top - Math.max(y0, 8)); } /* sonraki soruda ekran yerinde kalsın */ return; }
   const n = A.cur;
   if (n === 'yu') { const t = e.target.closest('.tb'); if (t && !t.disabled) yuDist(t); const o = e.target.closest('.opt'); if (o && !o.disabled) yuTur(o); }
   if (n === 'oge') { const c = e.target.closest('.wc'); if (c && !c.disabled) oge(c); }

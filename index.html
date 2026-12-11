@@ -84,10 +84,11 @@ footer{margin-top:40px;padding:20px 0 34px;color:var(--mute);font-size:14px;bord
 <script>
 {
 /* Yeni konu eklemek için bu listeye bir satır ekle. Sıra eklenme sırası değil, KİTAP SIRASIDIR:
-   kitap (1-4) ve sayfa numarasına göre dizilir; kitapta önce gelen konu önde ve küçük numaralı görünür. */
+   kitap (1-4) ve sayfa numarasına göre dizilir; kitapta önce gelen konu önde ve küçük numaralı görünür.
+   ek: konunun bir kısmı sonraki kitapta geçiyorsa (kartta kitap etiketi olarak görünür). */
 const KONULAR = [
   {
-    kitap: 1, sayfa: 31,
+    kitap: 1, sayfa: 31, ek: ['4. kitap s.17'],
     yol: 'konular/munfasil-zamirler/',
     baslik: 'Munfasıl zamirler',
     ar: 'الضَّمَائِرُ الْمُنْفَصِلَةُ: مُتَكَلِّمٌ، مُخَاطَبٌ، غَائِبٌ',
@@ -96,7 +97,7 @@ const KONULAR = [
     video: 'video yakında', etkinlik: '5 etkinlik'
   },
   {
-    kitap: 1, sayfa: 34,
+    kitap: 1, sayfa: 34, ek: ['2. kitap s.14', '4. kitap s.25'],
     yol: 'konular/isaret-isimleri/',
     baslik: 'İsm-i işaretler',
     ar: 'أَسْمَاءُ الْإِشَارَةِ: قَرِيبٌ، بَعِيدٌ',
@@ -105,7 +106,7 @@ const KONULAR = [
     video: 'video yakında', etkinlik: '7 etkinlik'
   },
   {
-    kitap: 3, sayfa: 5,
+    kitap: 3, sayfa: 5, ek: ['4. kitap s.4'],
     yol: 'konular/kelime-cesitleri/',
     baslik: 'Kelimenin çeşitleri ve alametleri',
     ar: 'الْكَلِمَةُ: فِعْلٌ، اسْمٌ، حَرْفٌ',
@@ -114,7 +115,7 @@ const KONULAR = [
     video: 'video yakında', etkinlik: '6 etkinlik'
   },
   {
-    kitap: 3, sayfa: 44,
+    kitap: 3, sayfa: 44, ek: ['4. kitap s.17'],
     yol: 'konular/cumle-cesitleri/',
     baslik: 'Cümle çeşitleri: cümle-i ismiyye ve cümle-i fi’liyye',
     ar: 'الْجُمْلَةُ: اسْمِيَّةٌ، فِعْلِيَّةٌ',
@@ -141,6 +142,7 @@ list.innerHTML = KONULAR.map((k, i) => `
     <h3>${esc(k.baslik)}</h3>
     <p class="ar">${esc(k.ar)}</p>
     <p>${esc(k.ozet)}</p>
+    <div class="kitler">${[`${k.kitap}. kitap s.${k.sayfa}`, ...(k.ek || [])].map(s => `<span class="kit k${s[0]}">${esc(s)}</span>`).join('')}</div>
     <div class="chips"><span class="chip v">${esc(k.video)}</span><span class="chip e">${esc(k.etkinlik)}</span></div>
     <span class="go">Konuya git →</span>
   </a>`).join('') + `<div class="empty">Sıradaki konular<br>yakında burada ✎</div>`;
