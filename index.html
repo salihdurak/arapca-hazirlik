@@ -30,7 +30,18 @@ h1::after{content:"";display:block;height:6px;width:min(460px,72%);margin-top:6p
 .lead{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin-top:12px}
 .lead p{margin:0;color:var(--mute);max-width:56ch}
 .lead .ar{font-size:clamp(26px,4vw,38px);margin:0}
-.how{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 8px}
+.how{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 22px}
+.dh{margin:30px 0 14px}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.door{position:relative;display:grid;gap:4px;align-content:start;text-decoration:none;color:inherit;background:var(--panel);border:3px solid var(--ink);border-radius:var(--sk);padding:18px 20px 20px;box-shadow:5px 7px 0 rgba(35,50,74,.12);transition:transform .35s var(--bounce),box-shadow .2s}
+.door:nth-child(1){transform:rotate(-.6deg)}.door:nth-child(2){transform:rotate(.5deg);border-radius:var(--sk2)}
+.door:hover,.door:focus-visible{transform:translateY(-5px) rotate(0) scale(1.02);box-shadow:7px 11px 0 rgba(35,50,74,.15)}
+.door b{font:700 clamp(36px,5vw,48px)/1 Caveat,cursive}
+.door .ar{font-size:24px;color:var(--mute);margin:0}
+.door>span:not(.ar):not(.di):not(.go){color:var(--mute);font-size:15px}
+.door .di{position:absolute;top:-18px;right:18px;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);font:700 28px/1 Caveat,cursive;transform:rotate(6deg)}
+.door.dk .di{background:var(--mbg);color:var(--m)}.door.dw .di{background:#d3f9d8;color:#2b8a3e}
+.door.dk{border-top:8px solid var(--m)}.door.dw{border-top:8px solid #2b8a3e}
 .how div{display:flex;align-items:center;gap:10px;background:var(--ybg);border:2px solid var(--ink);border-radius:var(--sk2);padding:8px 16px;box-shadow:3px 4px 0 rgba(35,50,74,.1)}
 .how div:nth-child(2){transform:rotate(.6deg)}.how div:nth-child(1){transform:rotate(-.5deg)}
 .how b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font:700 22px/1 Caveat,cursive;flex:none}
@@ -53,7 +64,7 @@ h2{font:700 46px/1 Caveat,cursive;margin:34px 0 4px}
 footer{margin-top:40px;padding:20px 0 34px;color:var(--mute);font-size:14px;border-top:2px dashed var(--soft)}
 @keyframes pop{0%{opacity:0;transform:scale(.6) translateY(20px)}100%{opacity:1}}
 :focus-visible{outline:3px solid var(--f);outline-offset:3px}
-@media(max-width:600px){.card:nth-child(n),.how div:nth-child(n){transform:none}h2{font-size:40px}}
+@media(max-width:600px){.card:nth-child(n),.how div:nth-child(n),.door:nth-child(n){transform:none}.doors{grid-template-columns:minmax(0,1fr)}h2{font-size:40px}}
 @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 </style>
 <link rel="stylesheet" href="ortak.css">
@@ -63,18 +74,23 @@ footer{margin-top:40px;padding:20px 0 34px;color:var(--mute);font-size:14px;bord
   <span class="tab">Arapça hazırlık</span>
   <h1>Konu Tekrar Defteri</h1>
   <div class="lead">
-    <p>Derste işlediğimiz konuların kısa anlatım videoları ve kitaba bağlı etkinlikler. Konular işlendikçe buraya eklenir.</p>
+    <p>Derste işlediğimiz konuların ve kelimelerin tekrarı. Hepsi kitabımıza bağlı. Dersler işlendikçe buraya eklenir.</p>
     <p class="ar">مُرَاجَعَةُ الدُّرُوسِ</p>
   </div>
+  <h2 class="dh">Ne çalışmak istersin?</h2>
+  <div class="doors">
+    <a class="door dk" href="#konular"><span class="di">✎</span><b>Konu tekrarı</b><span class="ar">مُرَاجَعَةُ الْقَوَاعِدِ</span><span>Konu anlatım videoları ve kitaba bağlı etkinlikler.</span><span class="go">Konuları gör ↓</span></a>
+    <a class="door dw" href="kelime/"><span class="di">Aa</span><b>Kelime tekrarı</b><span class="ar">مُرَاجَعَةُ الْمُفْرَدَاتِ</span><span>Her dersin yeni kelimeleri: kartlar, dinleme, eşleştirme, boşluk doldurma.</span><span class="go">Kelimelere git →</span></a>
+  </div>
+</header>
+
+<main class="wrap" id="konular">
+  <h2>Konular</h2>
   <div class="how">
     <div><b>1</b>Konuyu seç</div>
     <div><b>2</b>Videoyu izle</div>
     <div><b>3</b>Etkinlikleri çöz</div>
   </div>
-</header>
-
-<main class="wrap">
-  <h2>Konular</h2>
   <p class="sub" id="say"></p>
   <div class="list" id="list"></div>
 </main>
