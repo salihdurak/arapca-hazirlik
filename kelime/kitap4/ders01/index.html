@@ -246,8 +246,8 @@ const TITLES = {liste: 'Kelime kartları', anlam: 'Anlamını seç', dinle: 'Din
 const HOWTO = {
   liste: [`Kelimeye dokun: anlamı, diğer hâli ve kitaptaki cümlesi açılır.`, `Hoparlöre dokunup kelimeyi ve cümleyi dinle.`, `Üstteki düğmelerle kelimeleri dersin bölümüne göre süzebilirsin.`],
   anlam: [`İki tür soru gelir: ${B('Arapça kelime')} gelirse anlamını, ${B('Türkçe anlam')} gelirse kelimeyi seç.`,
-          `Önce 3 şık gelir, sonra 4, sonra 5. Sorular bitmez. Yanlış yaptığın kelime daha sık gelir.`,
-          `Öğrendiğini düşününce üstteki ${B('Bitir')} düğmesine bas.`],
+          `Dersin bütün kelimeleri birer kez sorulur. Her soruda 5 şık var.`,
+          `Arapça şıkka dokununca kelime okunur.`, `Ara vermek istersen üstteki ${B('Bitir')} düğmesine bas.`],
   dinle: [`Kelime kendiliğinden okunur. Yeniden dinlemek için büyük hoparlöre dokun.`, `Duyduğun kelimenin yazılışını seç.`, `Önce 3 şık gelir, sonra 4, sonra 5.`],
   esles: [`Bir sütundan bir kutuya, sonra öbür sütundan ona uyan kutuya dokun.`,
           `Bazı turlarda ${B('kelime ve anlamı')}, bazı turlarda ${B('kitaptaki hâl ve yalın hâl')} eşleşir.`, `Arapça kutuya dokununca kelime okunur.`],
@@ -268,13 +268,14 @@ function shell(inner, withProg = true) {
   } else if (withProg && A.list) {
     top = `<span class="pg">${A.round ? 'Tur ' : ''}${A.i + 1} / ${A.list.length}</span>`;
     bar = `<div class="pbar"><i style="width:${A.i / A.list.length * 100}%"></i></div>`;
+    if (A.uzun) bar += `<div class="score"><span>İlk denemede doğru: <b>${A.ok}</b> / ${A.answered}</span><button class="btn fin" data-fin>Bitir</button></div>`;
   }
   $('#act').innerHTML = `<div class="avh"><button class="back" data-home>${IC.back}Ana sayfa</button><h2>${TITLES[A.name]}</h2>${top}</div>
     ${bar}${A.done ? '' : howto(A.name)}<div class="box">${inner}</div>`;
 }
 function endScreen() {
   A.done = true;
-  const n = A.endless ? A.answered : A.total || A.list.length;
+  const n = A.endless || A.uzun ? A.answered : A.total || A.list.length;
   const ne = A.total ? 'eşleştirmenin' : 'sorunun';
   shell(`<div class="end"><svg viewBox="0 0 110 90" fill="none" stroke="#2f9e44" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M10 50 L40 78 L100 12"/></svg><b>${A.ok}/${n}</b><p>${n} ${ne} ${A.ok} tanesini ilk denemede doğru yaptın.</p>
     <div class="brow"><button class="btn pri" data-again>${A.endless ? 'Yeniden başla' : 'Yeni sorular'}</button><button class="btn" data-home>Ana sayfa</button></div></div>`, false);
@@ -283,13 +284,12 @@ const cur = () => A.list[A.i];
 function render() { A.first = true; A.tries = 0; R[A.name](cur()); }
 function nextQ() {
   A.i++;
-  if (A.endless) { A.list.push(genAnlam(A.i)); render(); return; }
   if (A.i >= A.list.length) endScreen(); else render();
 }
 function showNext() { const n = $('#nx'); if (n) { n.hidden = false; n.focus({preventScroll: true}); } }
 function done(okFirst, src, delay = 300) {
   if (okFirst) A.ok++;
-  if (A.endless) { A.answered++; const s = $('.score span'); if (s) s.innerHTML = `İlk denemede doğru: <b>${A.ok}</b> / ${A.answered}`; }
+  if (A.endless || A.uzun) { A.answered++; const s = $('.score span'); if (s) s.innerHTML = `İlk denemede doğru: <b>${A.ok}</b> / ${A.answered}`; }
   beep(true); if (src) setTimeout(() => play(src), delay); showNext();
 }
 function miss() { A.first = false; A.tries++; beep(false); }
@@ -323,7 +323,7 @@ R.liste = () => {
   const list = K.filter(e => FLT === 'hepsi' || e.b === FLT);
   shell(`<p class="ins">${list.length} kelime. Kelimeye dokun, anlamı açılsın.</p>
     <div class="flt">${fl.map(([k, t]) => `<button data-flt="${k}" aria-pressed="${k === FLT}">${esc(t)}</button>`).join('')}</div>
-    <div class="klist">${list.map(e => `<div class="kk" data-kk tabindex="0" role="button" aria-expanded="false">
+    <div class="klist">${list.map(e => ` <div class="kk" data-kk data-au="${esc(e.au)}" tabindex="0" role="button" aria-expanded="false">
       <div class="top">${spk(e.au, 'sm')}<span class="w">${KW(e.k)}</span></div>
       <span class="ac">${TUR(e)} · anlamı için dokun</span>
       <div class="bk"><span class="tr">${esc(e.a)}</span>
@@ -334,17 +334,12 @@ R.liste = () => {
     </div>`).join('')}</div>`, false);
 };
 
-/* 1. anlamını seç (bitmeyen): yanlış yapılan kelime daha sık gelir */
-function genAnlam(i) {
-  const son = A.list ? A.list.slice(-4).map(q => q.e.i) : [];
-  const aday = K.filter(e => !son.includes(e.i));
-  const ag = aday.map(e => 1 + 3 * (A.yanlis[e.i] || 0));
-  let r = Math.random() * ag.reduce((s, x) => s + x, 0), e = aday[0];
-  for (let j = 0; j < aday.length; j++) { r -= ag[j]; if (r <= 0) { e = aday[j]; break; } }
-  const dir = Math.random() < .5 ? 'ar' : 'tr', n = i < 8 ? 3 : i < 16 ? 4 : 5;
-  const yan = yanlislar(e, n - 1);
-  const key = dir === 'ar' ? 'a' : 'k';
-  return {e, dir, ans: e.i, ops: [e, ...yan].map(o => ({id: o.i, t: o[key], html: key === 'k' ? KW(o.k) : null}))};
+/* 1. anlamını seç: dersin her kelimesi bir kez sorulur, her soruda 5 şık (öğretmen kararı 2026-12-11) */
+function anlamList() {
+  return shuffle(K).map(e => {
+    const dir = Math.random() < .5 ? 'ar' : 'tr', key = dir === 'ar' ? 'a' : 'k';
+    return {e, dir, ans: e.i, ops: [e, ...yanlislar(e, 4)].map(o => ({id: o.i, t: o[key], html: key === 'k' ? KW(o.k) : null}))};
+  });
 }
 R.anlam = q => {
   const top = q.dir === 'ar'
@@ -359,7 +354,7 @@ function anlamCevap(b) {
     fb('ok', `<span>Doğru! ${KW(q.e.k)} = ${esc(q.e.a)}</span>${q.e.c ? `<small>Kitapta: ${AR(cumleHl(q.e))}</small>` : ''}`);
     done(A.first, q.e.au);
   } else {
-    miss(); bump(b); b.disabled = true; A.yanlis[q.e.i] = (A.yanlis[q.e.i] || 0) + 1;
+    miss(); bump(b); b.disabled = true; if (q.dir === 'tr') play(s.au);
     const bu = q.dir === 'ar' ? `Seçtiğin "${esc(s.a)}" anlamının kelimesi ${KW(s.k)}.` : `Seçtiğin ${KW(s.k)} "${esc(s.a)}" demektir.`;
     const ip = A.tries >= 2 && q.e.c ? `<span class="ipc">İpucu, kitaptaki cümle: ${AR(cumleHl(q.e))}</span>` : '<span>Tekrar dene.</span>';
     fb('no', `<span>${bu}</span>${ip}`);
@@ -423,7 +418,7 @@ function eslesTik(b) {
   l.classList.remove('sel'); r.classList.remove('sel');
   const n = A.name === 'zit' ? V.zit.length : q.el.length;
   if (l.dataset.id === r.dataset.id) {
-    [l, r].forEach(x => { x.classList.add('good'); x.disabled = true; });
+    [l, r].forEach(x => { x.classList.remove('bad'); x.classList.add('good'); x.disabled = true; });
     if (!A.mBad.has(l.dataset.id)) A.ok++;
     A.mOk++; beep(true);
     const e = A.name === 'zit' ? V.zit[+l.dataset.id] : K[+l.dataset.id];
@@ -431,6 +426,7 @@ function eslesTik(b) {
     if (A.mOk === n) { fb('ok', `<span>Hepsi eşleşti!</span>`); showNext(); }
   } else {
     miss(); bump(l); bump(r); A.mBad.add(l.dataset.id); A.mBad.add(r.dataset.id);
+    setTimeout(() => [l, r].forEach(x => x.classList.remove('bad')), 900);   /* yanlış eşleşme kırmızısı kısa sürer */
     if (A.name === 'zit') {
       const z = V.zit[+l.dataset.id], y = V.zit[+r.dataset.id];
       fb('no', `<span>${AR(esc(z.a))} "${esc(z.at)}" demektir. ${AR(esc(y.b))} ise "${esc(y.bt)}".</span><span>Zıddını bul.</span>`);
@@ -445,14 +441,14 @@ function eslesTik(b) {
 }
 
 /* 4. cümlede boşluk doldur */
+/* yanlış şıklar her cümle için elle seçildi (uretim/.../bosluk_siklar.py): ne anlamca ne dilbilgisiyle boşluğa uyar */
 function boslukList() {
   const out = [], cum = new Set();
-  for (const e of shuffle(KC)) {
+  for (const e of shuffle(KC.filter(e => e.y))) {
     if (out.length === 12) break;
     if (cum.has(e.c)) continue;
     cum.add(e.c);
-    const i = out.length;
-    const yan = yanlislar(e, nOpt(i) - 1, o => o.c && !e.c.includes(o.h) && o.h !== e.h);
+    const yan = e.y.slice(0, nOpt(out.length) - 1).map(j => K[j]);
     out.push({e, ans: e.i, ops: [e, ...yan].map(o => ({id: o.i, t: o.h}))});
   }
   return out;
@@ -467,10 +463,10 @@ function boslukCevap(b) {
   if (s.i === q.ans) {
     b.classList.add('good'); $$('#act .opt').forEach(x => x.disabled = true);
     const bl = $('#bl'); bl.textContent = q.e.h; bl.classList.add('fill');
-    fb('ok', `<span>Doğru! ${AR(esc(q.e.h))}: ${esc(q.e.a)}</span>${q.e.h !== kb(q.e.k) ? `<small>Yalın hâli: ${KW(q.e.k)}</small>` : ''}`);
+    fb('ok', `<span>Doğru! ${AR(esc(q.e.h))}: ${esc(q.e.a)}</span>${q.e.h !== kb(q.e.k) ? `<small>Yalın hâli: ${KW(q.e.k)}${q.e.d ? ' · ' + esc(q.e.d).replace(/([؀-ۿ][؀-ۿً-ْ ]*)/g, '<span class="ar">$1</span>') : ''}</small>` : ''}`);
     done(A.first, q.e.cau, 250);
   } else {
-    miss(); bump(b); b.disabled = true;
+    miss(); bump(b); b.disabled = true; play(s.hau || s.au);
     const ip = A.tries >= 2 ? `<span class="ipc">İpucu: aranan kelimenin anlamı "${esc(q.e.a)}".</span>` : '<span>Cümlenin anlamını düşün, tekrar dene.</span>';
     fb('no', `<span>Seçtiğin ${AR(esc(s.h))} "${esc(s.a)}" demektir.</span>${ip}`);
   }
@@ -497,7 +493,7 @@ function cogulList() {
 }
 R.cogul = q => {
   shell(`<p class="ins">Bu cemi’ kelimenin müfredi hangisi?</p><p class="kyer">${KIT('4. kitap s.12')}</p>
-    <div class="word"><span class="ar">${esc(q.c.c)}</span></div>${optBtns(q.ops)}<div class="fb" id="fb"></div>${nxBtn()}`);
+    <div class="word">${spk(q.c.cau)}<span class="ar">${esc(q.c.c)}</span></div>${optBtns(q.ops)}<div class="fb" id="fb"></div>${nxBtn()}`);
 };
 function cogulCevap(b) {
   const q = cur(), s = b.dataset.o;
@@ -507,6 +503,7 @@ function cogulCevap(b) {
   } else {
     miss(); bump(b); b.disabled = true;
     const c2 = V.cog.find(x => x.m === s), k2 = K.find(e => e.k.startsWith(s));
+    play(c2 ? c2.mau : k2 && k2.au);
     const bu = c2 ? `Seçtiğin ${AR(esc(s))} "${esc(c2.a)}" demektir. Cemi’si ${AR(esc(c2.c))}.` : k2 ? `Seçtiğin ${AR(esc(s))} "${esc(k2.a)}" demektir.` : '';
     fb('no', `<span>${bu}</span>${A.tries >= 2 ? `<span class="ipc">İpucu: aranan kelimenin anlamı "${esc(q.c.a)}".</span>` : '<span>Tekrar dene.</span>'}`);
   }
@@ -515,7 +512,7 @@ function cogulCevap(b) {
 /* başlatıcılar */
 const START = {
   liste: () => { A = {name: 'liste'}; R.liste(); },
-  anlam: () => { A = {name: 'anlam', endless: true, yanlis: {}, i: 0, ok: 0, answered: 0}; A.list = [genAnlam(0)]; render(); },
+  anlam: () => { A = {name: 'anlam', uzun: true, list: anlamList(), i: 0, ok: 0, answered: 0}; render(); },
   dinle: () => { A = {name: 'dinle', list: dinleList(), i: 0, ok: 0}; render(); },
   esles: () => { A = {name: 'esles', round: true, list: eslesList(), i: 0, ok: 0}; A.total = A.list.reduce((s, r) => s + r.el.length, 0); render(); },
   bosluk: () => { A = {name: 'bosluk', list: boslukList(), i: 0, ok: 0}; render(); },
@@ -536,7 +533,7 @@ document.addEventListener('click', e => {
   const say = e.target.closest('[data-say]'); if (say) { play(say.dataset.say); return; }
   if ($('#act').hidden) return;
   const f = e.target.closest('[data-flt]'); if (f) { FLT = f.dataset.flt; R.liste(); return; }
-  const kk = e.target.closest('[data-kk]'); if (kk) { const o = kk.classList.toggle('open'); kk.setAttribute('aria-expanded', o); return; }
+  const kk = e.target.closest('[data-kk]'); if (kk) { const o = kk.classList.toggle('open'); kk.setAttribute('aria-expanded', o); if (o) play(kk.dataset.au); return; }
   if (e.target.closest('#nx')) { { const y0 = $('#act .box')?.getBoundingClientRect().top; nextQ(); const b1 = $('#act .box'); if (b1 && y0 != null) window.scrollBy(0, b1.getBoundingClientRect().top - Math.max(y0, 8)); } /* sonraki soruda ekran yerinde kalsın */ return; }
   const mi = e.target.closest('.mi'); if (mi && !mi.disabled) { eslesTik(mi); return; }
   const b = e.target.closest('.opt'); if (!b || b.disabled) return;
