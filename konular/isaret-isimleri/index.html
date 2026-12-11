@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>İşaret isimleri</title>
+<title>İsm-i işaretler</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
@@ -171,7 +171,7 @@ footer{position:relative;z-index:1;padding:20px 0 34px;color:var(--mute);font-si
 </head>
 <body>
 <header class="top"><div class="wrap hrow">
-  <div><a class="allk" href="../../">← Tüm konular</a><br><span class="tab">Arapça hazırlık</span><h1>İşaret isimleri</h1><p>Yakın ve uzak işaret isimleri</p></div>
+  <div><a class="allk" href="../../">← Tüm konular</a><br><span class="tab">Arapça hazırlık</span><h1>İsm-i işaretler</h1><p>Yakın ve uzak ism-i işaretler</p></div>
   <p class="ar">أَسْمَاءُ الْإِشَارَةِ</p>
 </div></header>
 
@@ -185,12 +185,12 @@ footer{position:relative;z-index:1;padding:20px 0 34px;color:var(--mute);font-si
     <h2>Etkinlikler</h2>
     <p>Önce konu özetine bak, sonra sırayla çöz. Cümleler kitabımızdan.</p>
     <div class="cards">
-      <button class="card" data-go="ozet"><span class="n">A</span><b>Konu özeti</b><span class="d">Yakın ve uzak işaret isimleri, uyum, mübtedâ, yazılış. Dokun, dinle.</span></button>
-      <button class="card" data-go="yu"><span class="n">1</span><b>Yakın mı, uzak mı?<span class="tag">kitap</span></b><span class="d">İşaret ismi yakını mı, uzağı mı gösterir? Kimi gösterir?</span></button>
-      <button class="card" data-go="isec"><span class="n">2</span><b>Uygun işaret ismi<span class="tag">kitap</span></b><span class="d"><span class="ar">…… طَالِبَتَانِ</span> Boşluğa uyan işaret ismini seç.</span></button>
-      <button class="card" data-go="devam"><span class="n">3</span><b>Uygun devamı bul<span class="tag">kitap</span></b><span class="d"><span class="ar">هَاتَانِ ……</span> İşaret ismine uyan kelimeyi seç.</span></button>
+      <button class="card" data-go="ozet"><span class="n">A</span><b>Konu özeti</b><span class="d">Yakın ve uzak ism-i işaretler, uyum, mübtedâ, yazılış. Dokun, dinle.</span></button>
+      <button class="card" data-go="yu"><span class="n">1</span><b>Yakın mı, uzak mı?<span class="tag">kitap</span></b><span class="d">İsm-i işaret yakını mı, uzağı mı gösterir? Kimi gösterir?</span></button>
+      <button class="card" data-go="isec"><span class="n">2</span><b>Uygun ism-i işaret<span class="tag">kitap</span></b><span class="d"><span class="ar">…… طَالِبَتَانِ</span> Boşluğa uyan ism-i işareti seç.</span></button>
+      <button class="card" data-go="devam"><span class="n">3</span><b>Uygun devamı bul<span class="tag">kitap</span></b><span class="d"><span class="ar">هَاتَانِ ……</span> İsm-i işarete uyan kelimeyi seç.</span></button>
       <button class="card" data-go="cevir"><span class="n">4</span><b>Yakını uzağa çevir<span class="tag">kitap</span></b><span class="d">Yakını uzağa, uzağı yakına çevir.</span></button>
-      <button class="card" data-go="oge"><span class="n">5</span><b>Mübtedâ ve haber<span class="tag">kitap</span></b><span class="d">Başta gelen işaret ismi mübtedâdır. Haberi bul.</span></button>
+      <button class="card" data-go="oge"><span class="n">5</span><b>Mübtedâ ve haber<span class="tag">kitap</span></b><span class="d">Başta gelen ism-i işaret mübtedâdır. Haberi bul.</span></button>
       <button class="card" data-go="yazim"><span class="n">6</span><b>Doğru yazılış<span class="tag">kitap</span></b><span class="d"><span class="ar">هَذَا</span> mı, <span class="ar">هَاذَا</span> mı?</span></button>
       <button class="card" data-go="karisik"><span class="n">7</span><b>Karışık tekrar</b><span class="d">Hepsinden karışık 10 soru.</span></button>
     </div>
@@ -252,28 +252,28 @@ function beep(ok) {
 }
 
 /* ---------- etkinlik çatısı */
-const TITLES = {ozet: 'Konu özeti', yu: 'Yakın mı, uzak mı?', isec: 'Uygun işaret ismi', devam: 'Uygun devamı bul', cevir: 'Yakını uzağa çevir', oge: 'Mübtedâ ve haber', yazim: 'Doğru yazılış', karisik: 'Karışık tekrar'};
+const TITLES = {ozet: 'Konu özeti', yu: 'Yakın mı, uzak mı?', isec: 'Uygun ism-i işaret', devam: 'Uygun devamı bul', cevir: 'Yakını uzağa çevir', oge: 'Mübtedâ ve haber', yazim: 'Doğru yazılış', karisik: 'Karışık tekrar'};
 const CY = t => `<b class="cya">${t}</b>`, CU = t => `<b class="cuz">${t}</b>`, CM = t => `<b class="cmb">${t}</b>`, CH = t => `<b class="chb">${t}</b>`;
 const HOWTO = {
-  yu: {s: [`İşaret ismini oku. Hoparlöre dokunup dinleyebilirsin.`,
+  yu: {s: [`İsm-i işareti oku. Hoparlöre dokunup dinleyebilirsin.`,
            `Önce seç: ${CY('yakını')} mı gösteriyor, ${CU('uzağı')} mı?`,
-           `Sonra seç: kimi gösteriyor? Müfred müzekker, müfred müennes, müsennâ, cemi’ ya da yer.`],
+           `Sonra seç: kimi gösteriyor? Müfred müzekker, müfred müennes, müsennâ, cemi’ ya da mekân.`],
        ex: ['<span class="cya">هَذَا</span> طَالِبٌ', '<span class="cuz">ذَلِكَ</span> طَالِبٌ']},
   isec: {s: [`Cümleyi oku. Üstteki etikete bak: ${CY('yakındaki')} mi, ${CU('uzaktaki')} mi gösteriliyor?`,
              `Sonraki kelimeye bak: müzekker mi, müennes mi? Müfred mi, müsennâ mı, cemi’ mi?`,
-             `Uygun işaret ismini seç. İnsan olmayanların cem’ini ${AR('هَذِهِ')} ve ${AR('تِلْكَ')} gösterir.`],
+             `Uygun ism-i işareti seç. Gayr-i âkil cemi’yi ${AR('هَذِهِ')} ve ${AR('تِلْكَ')} gösterir.`],
          ex: ['…… طَالِبَتَانِ', '<span class="cya">هَاتَانِ</span> طَالِبَتَانِ']},
-  devam: {s: [`İşaret ismine bak: müzekker mi, müennes mi? Müfred mi, müsennâ mı, cemi’ mi?`, `Ona uyan kelimeyi seç.`],
+  devam: {s: [`İsm-i işarete bak: müzekker mi, müennes mi? Müfred mi, müsennâ mı, cemi’ mi?`, `Ona uyan kelimeyi seç.`],
           ex: ['هَاتَانِ ……', 'هَاتَانِ طَالِبَتَانِ']},
-  cevir: {s: [`Üstteki cümleyi oku.`, `İşaret ismini değiştir: yakını ${CU('uzağa')}, uzağı ${CY('yakına')} çevir.`,
-              `Diğer kelimeler aynı kalır. Müzekker-müennes ve sayı da aynı kalır.`],
+  cevir: {s: [`Üstteki cümleyi oku.`, `İsm-i işareti değiştir: yakını ${CU('uzağa')}, uzağı ${CY('yakına')} çevir.`,
+              `Diğer kelimeler aynı kalır. Müzekker-müennes ve aded de aynı kalır.`],
           ex: ['<span class="cya">هَذَا</span> طَالِبٌ', '<span class="cuz">ذَلِكَ</span> طَالِبٌ']},
-  oge: {s: [`Cümle işaret ismiyle başlıyor. Başta gelen işaret ismi ${CM('mübtedâdır')}: önce ona dokun.`,
+  oge: {s: [`Cümle ism-i işaretle başlıyor. Başta gelen ism-i işaret ${CM('mübtedâdır')}: önce ona dokun.`,
             `Sonra ${CH('habere')} dokun. Haber, cümlenin anlamını tamamlayan kelimedir.`,
-            `İşaret isminden sonra ${AR('الـ')}'li isim gelirse haber o değildir; ondan sonra gelir.`],
+            `İsm-i işaretten sonra ${AR('الـ')}'li isim gelirse haber o değildir; ondan sonra gelir.`],
         ex: ['<span class="cmb">هَذَا</span> <span class="chb">عُرْسٌ</span>', '<span class="cmb">هَذِهِ</span> الْمُنَاسَبَةُ <span class="chb">سَعِيدَةٌ</span>']},
   yazim: {s: [`İki tür soru var.`, `${B('Kelime')} gelirse: doğru yazılışı seç.`,
-              `${B('Cümle')} gelirse: işaret ismi doğru mu yazılmış, karar ver.`,
+              `${B('Cümle')} gelirse: ism-i işaret doğru mu yazılmış, karar ver.`,
               `Hatırla: ${AR('هَذَا')} "hâzâ" okunur ama ilk elifi yazılmaz. ${AR('أُولَئِكَ')} kelimesindeki ${AR('و')} yazılır ama okunmaz.`]},
   karisik: {s: [`Bütün etkinliklerden karışık 10 soru gelir.`, `Her sorunun üstündeki yönergeyi oku.`]}
 };
@@ -315,19 +315,19 @@ const R = {};
 
 /* A. özet */
 const SIRA = [['mm', 'Müfred müzekker', 'haza', 'zalike'], ['mf', 'Müfred müennes', 'hazihi', 'tilke'], ['sm', 'Müsennâ müzekker', 'hazani', 'zanike'],
-              ['sf', 'Müsennâ müennes', 'hatani', 'tanike'], ['c', 'Cemi’ (müzekker ve müennes)', 'haulai', 'ulaike'], ['y', 'Yer', 'huna', 'hunake']];
+              ['sf', 'Müsennâ müennes', 'hatani', 'tanike'], ['c', 'Cemi’ (müzekker ve müennes)', 'haulai', 'ulaike'], ['y', 'Mekân', 'huna', 'hunake']];
 R.ozet = () => {
   const O = V.ozet, K = Object.fromEntries(V.isimler.map(x => [x.k, x]));
   const cell = (k, d) => `<button class="cell ${d}" data-say="${esc(O.ornek[k])}"><span class="ar w">${esc(K[k].ar)}</span><span class="ar e">${esc(O.ornekAr[k])}</span><small>${esc(K[k].tr)}</small></button>`;
   const ex = arr => arr.map(e => `<div class="ozs">${AR(esc(e.ar))}${spk(e.au, 1)}</div>`).join('');
-  shell(`<p class="ins">İşaret isimleri yakındakini ya da uzaktakini gösterir. Kelimelere dokunup dinle.</p>
+  shell(`<p class="ins">İsm-i işaretler yakındakini ya da uzaktakini gösterir. Kelimelere dokunup dinle.</p>
   <div class="tbl"><div class="h y">Yakın ${AR('قَرِيبٌ')}</div><div class="h u">Uzak ${AR('بَعِيدٌ')}</div><div class="h t"></div>
     ${SIRA.map(([, lab, y, u]) => cell(y, 'y') + cell(u, 'u') + `<div class="lab">${lab}</div>`).join('')}</div>
   <div class="ozrow">
-    <section class="ozp"><h3>Uyum</h3><p>İşaret ismi, gösterdiği isme ${B('müzekkerlik-müenneslik')} ve ${B('sayı')} bakımından uyar. Cem’de müzekker ve müennes için aynı kelime kullanılır.</p>
-      <p>İnsan olmayanların cem’ini ${B('müfred müennes')} işaret ismi gösterir:</p>${ex(O.gayri)}</section>
-    <section class="ozp"><h3>Başta gelirse: mübtedâ</h3><p>Cümlenin başındaki işaret ismi ${CM('mübtedâdır')}; anlamı tamamlayan kelime ${CH('haberdir')}.</p>
-      <p>İşaret isminden sonra ${AR('الـ')}'li isim gelirse haber ondan sonraki kelimedir.</p>${ex(O.mub)}</section>
+    <section class="ozp"><h3>Uyum</h3><p>İsm-i işaret, gösterdiği isme ${B('müzekkerlik-müenneslik')} ve ${B('aded')} bakımından uyar. Cem’de müzekker ve müennes için aynı kelime kullanılır.</p>
+      <p>Gayr-i âkil cemi’yi ${B('müfred müennes')} ism-i işaret gösterir:</p>${ex(O.gayri)}</section>
+    <section class="ozp"><h3>Başta gelirse: mübtedâ</h3><p>Cümlenin başındaki ism-i işaret ${CM('mübtedâdır')}; anlamı tamamlayan kelime ${CH('haberdir')}.</p>
+      <p>İsm-i işaretten sonra ${AR('الـ')}'li isim gelirse haber ondan sonraki kelimedir.</p>${ex(O.mub)}</section>
     <section class="ozp"><h3>Yazılışı</h3><p>Bazı harfler okunur ama yazılmaz; bazıları yazılır ama okunmaz.</p>
       <div class="yz">${[['هَذَا', 'هَاذَا'], ['هَذِهِ', 'هَاذِهِ'], ['هَذَانِ', 'هَاذَانِ'], ['هَؤُلَاءِ', 'هَاؤُلَاءِ'], ['ذَلِكَ', 'ذَالِكَ'], ['أُولَئِكَ', 'أُلَائِكَ']]
         .map(([d, o]) => `<span>${AR(d)} <small>okunuşu</small> ${AR(o)}</span>`).join('')}</div></section>
@@ -335,10 +335,10 @@ R.ozet = () => {
 };
 
 /* 1. yakın mı, uzak mı? */
-const TURS = [['mm', 'Müfred müzekker'], ['mf', 'Müfred müennes'], ['sm', 'Müsennâ müzekker'], ['sf', 'Müsennâ müennes'], ['c', 'Cemi’'], ['y', 'Yer']];
+const TURS = [['mm', 'Müfred müzekker'], ['mf', 'Müfred müennes'], ['sm', 'Müsennâ müzekker'], ['sf', 'Müsennâ müennes'], ['c', 'Cemi’'], ['y', 'Mekân']];
 R.yu = q => {
   A.step = 1;
-  shell(`<p class="ins" id="ins">1. Bu işaret ismi yakını mı, uzağı mı gösterir?</p>
+  shell(`<p class="ins" id="ins">1. Bu ism-i işaret yakını mı, uzağı mı gösterir?</p>
     <div class="word">${spk(q.au)}<span class="ar">${esc(q.ar)}</span></div>
     <div class="tbtns">${['y', 'u'].map(t => `<button class="tb t-${t}" data-t="${t}"><b>${DIST[t].tr}</b><span class="ar">${DIST[t].ar}</span></button>`).join('')}</div>
     <div class="opts n6" id="tw" hidden>${TURS.map(([k, t]) => `<button class="opt" data-k="${k}">${t}</button>`).join('')}</div>
@@ -360,9 +360,9 @@ function yuTur(b) {
   } else { miss(); bump(b); b.disabled = true; fb('no', A.tries >= 3 ? `İpucu: ${V.tur[q.t]}` : 'Tekrar dene. Konu özetindeki tabloyu hatırla.'); }
 }
 
-/* 2. uygun işaret ismi */
+/* 2. uygun ism-i işaret */
 R.isec = q => {
-  shell(`<p class="ins">Boşluğa uygun işaret ismini seç.</p>${distTag(q.y)}
+  shell(`<p class="ins">Boşluğa uygun ism-i işareti seç.</p>${distTag(q.y)}
     <p class="snt ar"><span class="blank" id="bl">……</span> ${esc(q.son)}</p>${optBtns(q.ops)}
     <div class="fb" id="fb"></div>${nxBtn()}`);
 };
@@ -371,7 +371,7 @@ const isec = b => { const q = cur(); optAnswer(b, q, `Doğru! ${AR(esc(q.s))} �
 
 /* 3. uygun devamı bul */
 R.devam = q => {
-  shell(`<p class="ins">İşaret ismine uyan kelimeyi seç.</p>
+  shell(`<p class="ins">İsm-i işarete uyan kelimeyi seç.</p>
     <p class="snt ar">${isrHtml(q.isr)} <span class="blank" id="bl">……</span>.</p>${optBtns(q.ops)}
     <div class="fb" id="fb"></div>${nxBtn()}`);
 };
@@ -388,7 +388,7 @@ R.cevir = q => {
     <div class="fb" id="fb"></div>${nxBtn()}`);
 };
 const cevir = b => { const q = cur(); optAnswer(b, q, `Doğru! ${AR(esc(q.s))}`,
-  () => A.tries >= 2 ? `İpucu: ${AR(esc(q.ans))}` : `Tekrar dene. Müzekker-müennes ve sayı aynı kalır; yalnızca ${q.y === 'u' ? 'yakın → uzak' : 'uzak → yakın'} olur.`, isrHtml(q.ans)); };
+  () => A.tries >= 2 ? `İpucu: ${AR(esc(q.ans))}` : `Tekrar dene. Müzekker-müennes ve aded aynı kalır; yalnızca ${q.y === 'u' ? 'yakın → uzak' : 'uzak → yakın'} olur.`, isrHtml(q.ans)); };
 
 /* 5. mübtedâ ve haber */
 R.oge = q => {
@@ -402,13 +402,13 @@ function oge(c) {
   const ROL = {mb: 'Mübtedâ', hb: 'Haber'};
   if (i === want) {
     c.classList.add('r-' + rol); c.disabled = true; c.insertAdjacentHTML('beforeend', `<small>${ROL[rol]}</small>`);
-    if (A.step === 1) { A.step = 2; $('#ins').innerHTML = `<span class="step2">2. Şimdi ${CH('haber')} hangisi? Ona dokun.</span>`; fb('ok', `Doğru, başta gelen işaret ismi mübtedâdır! Soru bitmedi: şimdi habere dokun.`); beep(true); return; }
+    if (A.step === 1) { A.step = 2; $('#ins').innerHTML = `<span class="step2">2. Şimdi ${CH('haber')} hangisi? Ona dokun.</span>`; fb('ok', `Doğru, başta gelen ism-i işaret mübtedâdır! Soru bitmedi: şimdi habere dokun.`); beep(true); return; }
     $$('#act .wc').forEach(x => { if (!x.disabled) x.classList.add('dim'); x.disabled = true; });
     fb('ok', `Harika! ${AR(esc(q.tk[0]))} mübtedâ, ${AR(esc(q.tk[q.b]))} haber.`); done(A.first, q.au);
   } else {
     miss(); bump(c);
-    const ip = rol === 'mb' ? 'Cümlenin başındaki işaret ismi mübtedâdır.'
-      : q.b > 1 ? `İşaret isminden sonra ${AR('الـ')}'li isim geldi; haber ondan sonraki kelimedir.` : 'Haber, işaret isminden sonra gelen ve anlamı tamamlayan kelimedir. Sondaki sıfatı atla.';
+    const ip = rol === 'mb' ? 'Cümlenin başındaki ism-i işaret mübtedâdır.'
+      : q.b > 1 ? `İsm-i işaretten sonra ${AR('الـ')}'li isim geldi; haber ondan sonraki kelimedir.` : 'Haber, ism-i işaretten sonra gelen ve anlamı tamamlayan kelimedir. Sondaki sıfatı atla.';
     fb('no', A.tries >= 2 ? `İpucu: ${ROL[rol]} → ${AR(esc(q.tk[want]))}` : ip);
   }
 }
@@ -418,7 +418,7 @@ R.yazim = q => {
   if (q.k === 'kel') {
     shell(`<p class="ins">Hangisi ${B('doğru')} yazılmış?</p>${optBtns(q.ops, 'n2')}<div class="fb" id="fb"></div>${nxBtn()}`);
   } else {
-    shell(`<p class="ins">Bu cümlede işaret ismi doğru mu yazılmış?</p><p class="snt ar">${esc(q.s)}</p>
+    shell(`<p class="ins">Bu cümlede ism-i işaret doğru mu yazılmış?</p><p class="snt ar">${esc(q.s)}</p>
       <div class="opts n2" style="direction:ltr"><button class="opt" data-y="1">Doğru</button><button class="opt" data-y="0">Yanlış</button></div>
       <div class="fb" id="fb"></div>${nxBtn()}`);
   }

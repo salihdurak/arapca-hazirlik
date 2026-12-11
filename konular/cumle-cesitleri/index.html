@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cümle çeşitleri: isim cümlesi ve fiil cümlesi</title>
+<title>Cümle çeşitleri: cümle-i ismiyye ve cümle-i fi’liyye</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* Stil: Defter çizimi — önceki konularla aynı dil.
-   İsim cümlesi turuncu: mübtedâ turuncu, haber mor. Fiil cümlesi mavi: fiil mavi, fâil yeşil. */
+   Cümle-i ismiyye turuncu: mübtedâ turuncu, haber mor. Cümle-i fi’liyye mavi: fiil mavi, fâil yeşil. */
 :root{color-scheme:light;
 --ink:#23324a;--mute:#5d6b82;--paper:#fdfdfa;--grid:#e4ecf6;--margin:#f3b7b7;--panel:#ffffff;
 --line:#23324a;--soft:#c9d3e2;
@@ -184,7 +184,7 @@ footer{position:relative;z-index:1;padding:20px 0 34px;color:var(--mute);font-si
 </head>
 <body>
 <header class="top"><div class="wrap hrow">
-  <div><a class="allk" href="../../">← Tüm konular</a><br><span class="tab">Arapça hazırlık</span><h1>Cümle çeşitleri</h1><p>İsim cümlesi ve fiil cümlesi</p></div>
+  <div><a class="allk" href="../../">← Tüm konular</a><br><span class="tab">Arapça hazırlık</span><h1>Cümle çeşitleri</h1><p>Cümle-i ismiyye ve cümle-i fi’liyye</p></div>
   <p class="ar">الْجُمْلَةُ: اسْمِيَّةٌ، فِعْلِيَّةٌ</p>
 </div></header>
 
@@ -198,10 +198,10 @@ footer{position:relative;z-index:1;padding:20px 0 34px;color:var(--mute);font-si
     <h2>Etkinlikler</h2>
     <p>Önce konu özetine bak, sonra sırayla çöz. Cümleler kitabımızdan.</p>
     <div class="cards">
-      <button class="card" data-go="ozet"><span class="n">A</span><b>Konu özeti</b><span class="d">İsim cümlesi, fiil cümlesi, öğeleri ve uyum. Dokun, dinle.</span></button>
-      <button class="card" data-go="cesit"><span class="n">1</span><b>Hangi cümle?<span class="tag">kitap</span></b><span class="d">Cümle isim cümlesi mi, fiil cümlesi mi?</span></button>
+      <button class="card" data-go="ozet"><span class="n">A</span><b>Konu özeti</b><span class="d">Cümle-i ismiyye, cümle-i fi’liyye, öğeleri ve uyum. Dokun, dinle.</span></button>
+      <button class="card" data-go="cesit"><span class="n">1</span><b>Hangi cümle?<span class="tag">kitap</span></b><span class="d">Cümle, cümle-i ismiyye mi, cümle-i fi’liyye mi?</span></button>
       <button class="card" data-go="oge"><span class="n">2</span><b>Öğeleri bul<span class="tag">kitap</span></b><span class="d">Mübtedâ ve haberi, fiil ve fâili bul.</span></button>
-      <button class="card" data-go="cevir"><span class="n">3</span><b>Cümleyi çevir<span class="tag">kitap</span></b><span class="d">İsim cümlesini fiil cümlesine, fiil cümlesini isim cümlesine çevir.</span></button>
+      <button class="card" data-go="cevir"><span class="n">3</span><b>Cümleyi çevir<span class="tag">kitap</span></b><span class="d">Cümle-i ismiyyeyi cümle-i fi’liyyeye, cümle-i fi’liyyeyi cümle-i ismiyyeye çevir.</span></button>
       <button class="card" data-go="haber"><span class="n">4</span><b>Uygun haberi seç<span class="tag">kitap</span></b><span class="d">Haber mübtedâya uysun: müzekker-müennes, müfred-müsennâ-cemi’.</span></button>
       <button class="card" data-go="sonh"><span class="n">5</span><b>Son harekesi<span class="tag">kitap</span></b><span class="d">Mübtedâ, haber ve fâil hangi harekeyle biter?</span></button>
       <button class="card" data-go="bosluk"><span class="n">6</span><b>Boşluğu doldur<span class="tag">kitap</span></b><span class="d">Cümleyi tamamlayan kelimeyi seç.</span></button>
@@ -221,7 +221,7 @@ const V = window.VERI, $ = s => document.querySelector(s), $$ = s => [...documen
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pick = (a, n) => shuffle(a).slice(0, n);
-const TUR = {i: {tr: 'İsim cümlesi', ar: 'جُمْلَةٌ اسْمِيَّةٌ', c: 'cis'}, f: {tr: 'Fiil cümlesi', ar: 'جُمْلَةٌ فِعْلِيَّةٌ', c: 'cfi'}};
+const TUR = {i: {tr: 'Cümle-i ismiyye', ar: 'جُمْلَةٌ اسْمِيَّةٌ', c: 'cis'}, f: {tr: 'Cümle-i fi’liyye', ar: 'جُمْلَةٌ فِعْلِيَّةٌ', c: 'cfi'}};
 const ROL = {mb: ['Mübtedâ', 'مُبْتَدَأٌ', 'cmb'], hb: ['Haber', 'خَبَرٌ', 'chb'], fl: ['Fiil', 'فِعْلٌ', 'cfl'], fa: ['Fâil', 'فَاعِلٌ', 'cfa']};
 const IC = {
   spk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
@@ -268,26 +268,26 @@ const B = t => `<b>${t}</b>`, CI = t => `<b class="cis">${t}</b>`, CF = t => `<b
 const HOWTO = {
   cesit: {s: [`Cümleyi oku. Hoparlöre dokunup dinleyebilirsin.`,
               `Cümlenin ${B('ilk kelimesine')} bak.`,
-              `İlk kelime isimse ${CI('isim cümlesi')}, fiilse ${CF('fiil cümlesi')}dir.`],
+              `İlk kelime isimse ${CI('cümle-i ismiyye')}, fiilse ${CF('cümle-i fi’liyye')}dir.`],
           ex: ['<span class="cis">الثَّوْبُ</span> طَوِيلٌ', '<span class="cfi">صَنَعَ</span> الْعَامِلُ']},
-  oge: {s: [`Cümlenin türü yazılı. Önce ${B('ilk öğeye')} dokun: isim cümlesinde ${RB('mb')}, fiil cümlesinde ${RB('fl')}.`,
-            `Sonra ${B('ikinci öğeye')} dokun: isim cümlesinde ${RB('hb')}, fiil cümlesinde ${RB('fa')}.`,
+  oge: {s: [`Cümlenin türü yazılı. Önce ${B('ilk öğeye')} dokun: cümle-i ismiyyede ${RB('mb')}, cümle-i fi’liyyede ${RB('fl')}.`,
+            `Sonra ${B('ikinci öğeye')} dokun: cümle-i ismiyyede ${RB('hb')}, cümle-i fi’liyyede ${RB('fa')}.`,
             `Haber, cümlenin anlamını tamamlayan isimdir. Fâil, işi yapandır: "Kim yaptı?" diye sor.`],
         ex: ['<span class="cmb">الثَّوْبُ</span> <span class="chb">طَوِيلٌ</span>', '<span class="cfl">صَنَعَ</span> <span class="cfa">الْعَامِلُ</span>']},
   cevir: {s: [`Üstteki cümleyi oku.`,
               `Aşağıdaki kelimelere ${B('sırayla')} dokunarak cümleyi yeniden kur.`,
-              `İsim cümlesini fiil cümlesine çevirirken ${CF('fiil')} başa gelir. Fiil cümlesini isim cümlesine çevirirken ${CI('isim')} başa gelir.`,
+              `Cümle-i ismiyyeyi cümle-i fi’liyyeye çevirirken ${CF('fiil')} başa gelir. Cümle-i fi’liyyeyi cümle-i ismiyyeye çevirirken ${CI('isim')} başa gelir.`,
               `Yanlış koyduğun kelimeye dokunursan geri gider.`],
           ex: ['السِّبَاحَةُ تَحْرِقُ الدُّهُونَ', '<span class="cfi">تَحْرِقُ</span> السِّبَاحَةُ الدُّهُونَ']},
   haber: {s: [`Mübtedâya bak: müzekker mi, müennes mi? Müfred mi, müsennâ mı, cemi’ mi?`,
               `Haber de aynı olmalı. Uygun haberi seç.`,
-              `İnsan olmayanların cem’inde haber çoğunlukla ${B('müfred ve müennes')} gelir.`],
+              `Gayr-i âkil cemi’de haber çoğunlukla ${B('müfred ve müennes')} gelir.`],
           ex: ['الْفَلَّاحُونَ نَشِيطُونَ', 'الْأَزْهَارُ جَمِيلَةٌ']},
   sonh: {s: [`Cümlede boş bırakılan kelimenin görevi yazılı: mübtedâ, haber ya da fâil.`,
              `Bu kelimenin son harekesi nasıl olmalı? Doğru yazılışı seç.`,
              `Müfred mübtedâ, haber ve fâil ${B('merfûdur')}, alameti ${B('zammedir')} (ـُ ya da tenvinli ـٌ).`],
          ex: ['السَّمَاءُ صَافِيَةٌ', 'صَنَعَ الْعَامِلُ']},
-  bosluk: {s: [`Cümleyi oku.`, `Boşluğa uyan kelimeyi seç. Cümle isim cümlesi mi, fiil cümlesi mi olacak? Fâil zammeli mi?`, `Doğru cümleyi dinle.`],
+  bosluk: {s: [`Cümleyi oku.`, `Boşluğa uyan kelimeyi seç. Cümle, cümle-i ismiyye mi, cümle-i fi’liyye mi olacak? Fâil zammeli mi?`, `Doğru cümleyi dinle.`],
            ex: ['…… أَحْمَدُ مِضْرَبًا', '<span class="cfi">اشْتَرَى</span> أَحْمَدُ مِضْرَبًا']},
   karisik: {s: [`Bütün etkinliklerden karışık 10 soru gelir.`, `Her sorunun üstündeki yönergeyi oku.`]}
 };
@@ -327,13 +327,13 @@ R.ozet = () => {
   const ex = arr => arr.map(e => `<div class="ozs">${e.tr ? `<small>${esc(e.tr)}</small>` : ''}${AR(esc(e.ar))}${spk(e.au, 1)}</div>`).join('');
   shell(`<p class="ins">Arapçada cümle ikiye ayrılır. Hangisi olduğunu ${B('ilk kelime')} gösterir.</p>
   <div class="oz">
-    <section class="ozp" style="border-color:var(--is)"><h3 class="cis">İsim cümlesi ${AR('الْجُمْلَةُ الاسْمِيَّةُ')}</h3>
+    <section class="ozp" style="border-color:var(--is)"><h3 class="cis">Cümle-i ismiyye ${AR('الْجُمْلَةُ الاسْمِيَّةُ')}</h3>
       <p>${B('İsimle')} başlar.</p>${ex(O.i)}
       <span class="lbl">Öğeleri</span>
       <div class="form"><span class="cmb" style="border-color:var(--mb)">${AR('مُبْتَدَأٌ')}<b>mübtedâ</b></span><span class="chb" style="border-color:var(--hb)">${AR('خَبَرٌ')}<b>haber</b></span></div>
       <p>Cümleye başladığımız isim ${B('mübtedâ')}; cümlenin anlamını tamamlayan isim ${B('haberdir')}. Mübtedâ her zaman bir habere ihtiyaç duyar.</p>
-      <span class="lbl">Kitaptan örnek</span>${ex(O.mh.slice(0, 1))}<span class="lbl">Mübtedâ zamir ya da işaret ismi de olabilir</span>${ex(O.mh.slice(1))}</section>
-    <section class="ozp" style="border-color:var(--fi)"><h3 class="cfi">Fiil cümlesi ${AR('الْجُمْلَةُ الْفِعْلِيَّةُ')}</h3>
+      <span class="lbl">Kitaptan örnek</span>${ex(O.mh.slice(0, 1))}<span class="lbl">Mübtedâ zamir ya da ism-i işaret de olabilir</span>${ex(O.mh.slice(1))}</section>
+    <section class="ozp" style="border-color:var(--fi)"><h3 class="cfi">Cümle-i fi’liyye ${AR('الْجُمْلَةُ الْفِعْلِيَّةُ')}</h3>
       <p>${B('Fiille')} başlar.</p>${ex(O.f)}
       <span class="lbl">Öğeleri</span>
       <div class="form"><span class="cfl" style="border-color:var(--fl)">${AR('فِعْلٌ')}<b>fiil</b></span><span class="cfa" style="border-color:var(--fa)">${AR('فَاعِلٌ')}<b>fâil</b></span></div>
@@ -342,13 +342,13 @@ R.ozet = () => {
     <div class="rule"><p>${B('Son hareke:')} Müfred mübtedâ, müfred haber ve müfred fâil ${B('merfûdur')}, alameti ${B('zammedir')}: ${AR('<span class="cmb">السَّمَاءُ</span> <span class="chb">صَافِيَةٌ</span>')} · ${AR('صَنَعَ <span class="cfa">الْعَامِلُ</span>')}</p></div>
   </div>
   <div class="uy"><h3>Mübtedâ ile haberin uyumu</h3>
-    <p style="margin:0">Haber, mübtedâya ${B('müzekkerlik-müenneslik')} ve ${B('sayı')} (müfred, müsennâ, cemi’) bakımından uyar. İnsan olmayanların cem’inde haber çoğunlukla ${B('müfred ve müennes')} gelir.</p>
+    <p style="margin:0">Haber, mübtedâya ${B('müzekkerlik-müenneslik')} ve ${B('aded')} (müfred, müsennâ, cemi’) bakımından uyar. Gayr-i âkil cemi’de haber çoğunlukla ${B('müfred ve müennes')} gelir.</p>
     <div class="uyg">${ex(O.uyum)}</div></div>`, false);
 };
 
 /* 1. hangi cümle? */
 R.cesit = q => {
-  shell(`<p class="ins">Bu cümle isim cümlesi mi, fiil cümlesi mi?</p>
+  shell(`<p class="ins">Bu cümle, cümle-i ismiyye mi, cümle-i fi’liyye mi?</p>
     <p class="snt">${spk(q.au)}${AR(esc(q.s))}</p>
     <div class="tbtns">${['i', 'f'].map(t => `<button class="tb t-${t}" data-t="${t}"><b>${TUR[t].tr}</b><span class="ar">${TUR[t].ar}</span></button>`).join('')}</div>
     <div class="fb" id="fb"></div>${nxBtn()}`);
@@ -385,7 +385,7 @@ function oge(c) {
     fb('ok', `Harika! ${ROL[r1][0]} + ${ROL[r2][0].toLocaleLowerCase('tr')} = ${TUR[q.t].tr.toLocaleLowerCase('tr')}`); done(A.first, q.au);
   } else {
     miss(); bump(c);
-    const ipucu = {mb: 'Mübtedâ, cümleye başladığımız isimdir.', fl: 'Fiil cümlesi fiille başlar.',
+    const ipucu = {mb: 'Mübtedâ, cümleye başladığımız isimdir.', fl: 'Cümle-i fi’liyye fiille başlar.',
       hb: q.b > 1 ? 'Haber, anlamı tamamlayan isimdir. Mübtedâya bağlı kelimeyi (tamlama ya da sıfat) atla.' : 'Haber, cümlenin anlamını tamamlayan isimdir.',
       fa: 'Fâil işi yapandır ve fiilden hemen sonra gelir. "Kim yaptı?" diye sor.'}[rol];
     fb('no', A.tries >= 2 ? `İpucu: ${ROL[rol][0]} → ${AR(esc(q.tk[want]))}` : ipucu);
@@ -420,7 +420,7 @@ function cevirCheck() {
   miss();
   [...$('#slot').children].forEach((x, k) => { if (q.hd[+x.dataset.i] !== q.hd[k]) bump(x); });
   fb('no', A.tries >= 2 ? `İpucu: Cümle ${AR(esc(q.hd[0]))} ile başlamalı. Diğer kelimelerin sırası aynı kalır.`
-    : (q.y === 'if' ? 'Fiil cümlesi fiille başlar. Fiili başa al.' : 'İsim cümlesi isimle başlar. İsmi başa al.') + ' Kırmızı kelimelere dokunup geri gönder.');
+    : (q.y === 'if' ? 'Cümle-i fi’liyye fiille başlar. Fiili başa al.' : 'Cümle-i ismiyye isimle başlar. İsmi başa al.') + ' Kırmızı kelimelere dokunup geri gönder.');
 }
 
 /* 4. uygun haberi seç */
